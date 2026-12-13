@@ -1,0 +1,25 @@
+name: photo-import
+on:
+  push:
+    branches: [photo-import]
+    paths: [import/list.json, import/process.py, .github/workflows/photo-import.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow imagehash rawpy
+      - run: python import/process.py
+      - uses: actions/upload-artifact@v4
+        with: { name: thumbs, path: import-thumbs, retention-days: 7 }
+      - run: |
+          git config user.name "photo-import"
+          git config user.email "photo-import@users.noreply.github.com"
+          git add photos/import import/manifest.json
+          git commit -m "Import resized Drive photos"
+          git push

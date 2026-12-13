@@ -2,8 +2,8 @@ import json, os, io, subprocess, concurrent.futures as cf
 from PIL import Image, ImageOps
 import imagehash, rawpy
 Image.MAX_IMAGE_PIXELS = None
-L = json.load(open('import/list.json'))
-OUT = 'photos/import'; TH = 'import-thumbs'
+L = [o for o in json.load(open('import/list.json')) if not o['out'].startswith('12/')]
+OUT = 'photos/import'; TH = 'photos/import-thumbs'
 os.makedirs('dl', exist_ok=True)
 
 def fetch(o):
@@ -32,8 +32,8 @@ def work(o):
         else:
             im = ImageOps.exif_transpose(Image.open(p))
         im = im.convert('RGB')
-        (w, h), n = save(im, f"{OUT}/{o['out']}", 2560, 86, 2_000_000)
-        save(im, f"{TH}/{o['out']}", 900, 80, 400_000)
+        (w, h), n = save(im, f"{OUT}/{o['out']}", 2560, 93, 1_950_000)
+        save(im, f"{TH}/{o['out']}", 900, 82, 300_000)
         r = dict(o, w=w, h=h, bytes=n, phash=str(imagehash.phash(im)), dhash=str(imagehash.dhash(im)))
         os.remove(p); return r
     except Exception as e:
@@ -44,5 +44,4 @@ with cf.ThreadPoolExecutor(6) as ex:
     for i, r in enumerate(ex.map(work, L)):
         res.append(r); print(i, r['out'], r.get('error') or r['bytes'], flush=True)
 json.dump(res, open('import/manifest.json', 'w'), indent=0)
-os.makedirs(TH, exist_ok=True); json.dump(res, open(f'{TH}/manifest.json', 'w'), indent=0)
 print('errors', sum('error' in r for r in res))

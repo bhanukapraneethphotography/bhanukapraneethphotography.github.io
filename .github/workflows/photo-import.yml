@@ -15,11 +15,9 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install pillow imagehash rawpy
       - run: python import/process.py
-      - uses: actions/upload-artifact@v4
-        with: { name: thumbs, path: import-thumbs, retention-days: 7 }
       - run: |
           git config user.name "photo-import"
           git config user.email "photo-import@users.noreply.github.com"
-          git add photos/import import/manifest.json
-          git commit -m "Import resized Drive photos"
+          git add -A photos/import photos/import-thumbs import/manifest.json
+          git commit -m "Import resized Drive photos (higher quality, thumbs)"
           git push

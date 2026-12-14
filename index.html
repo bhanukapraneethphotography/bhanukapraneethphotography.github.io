@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0b0a09">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhanuka Praneeth Photography</title>
 <meta name="claude:search" content="A dark, gold-accented photography portfolio website for Bhanuka Praneeth, a photographer in Sri Lanka, built with React and GSAP. Camera-iris intro, a cinematic hero of his real portraits that crossfade with a slow zoom, a gold word ribbon with photo pills, photo albums (Street and Fashion, Graduation, People and Moments) that fan open into full album views with a lightbox, packages with prices, a booking process and WhatsApp contact. Luxury black and gold look with film grain. Also known as a photographer website or portfolio landing page.">
@@ -12,8 +13,8 @@
 :root{color-scheme:dark;--bg:#0b0a09;--bg2:#121010;--bg3:#1b1815;--ink:#f4ede1;--mut:#aaa093;--gold:#d4af5f;--gold2:#f3dc9b;--gold3:#8e6d2f;--line:#2a251e;--gg:linear-gradient(100deg,#8e6d2f,#d4af5f 30%,#fff1c4 50%,#d4af5f 70%,#8e6d2f)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:80px;background:var(--bg);overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;max-width:100%;-webkit-font-smoothing:antialiased}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
@@ -24,7 +25,7 @@ h2{font-size:clamp(42px,6.4vw,84px)}
 .gt,h1 em,h2 em{font-style:italic;background:var(--gg);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
 @keyframes sheen{50%{background-position:100% 0}}
 p{margin:0}
-.band{position:relative;padding-block:clamp(72px,10vw,150px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{position:relative;overflow-x:hidden;overflow-x:clip;padding-block:clamp(72px,10vw,150px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
 .lede{color:var(--mut);font-size:clamp(16px,1.4vw,18px);max-width:52ch}
 .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;font-size:15px;margin-bottom:20px}
@@ -33,7 +34,7 @@ p{margin:0}
 .star{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 
 /* intro iris */
-.iris{position:fixed;inset:0;height:100vh;height:100lvh;z-index:100;background:#050404;--r:0vmax;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));display:grid;place-items:center;pointer-events:none}
+.iris{position:fixed;inset:0;overflow:hidden;height:100vh;height:100lvh;z-index:100;background:#050404;--r:0vmax;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));display:grid;place-items:center;pointer-events:none}
 .iris .ring{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px var(--gold),0 0 40px 4px rgba(212,175,95,.35)}
 .iris .nm{font-family:Cinzel,serif;font-size:clamp(18px,3vw,28px);letter-spacing:.12em;color:var(--gold2);text-align:center;line-height:1.3}
 .iris .nm small{display:block;font-size:.55em;color:var(--gold)}
@@ -183,7 +184,7 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,40vw,260px)}}
 
 /* albums */
-#gallery{overflow-x:clip}
+#gallery{overflow-x:hidden;overflow-x:clip}
 .gsub{color:var(--mut);font-size:17px;max-width:22em}
 .albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:64px}
 .alb{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -330,7 +331,7 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .ring.r2{width:60vw;height:60vw;right:-20vw;top:-20vw}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 
-footer{padding:30px max(5vw,16px) 80px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer{overflow:hidden;padding:30px max(5vw,16px) 80px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .way b{display:inline-flex;align-items:center;gap:10px}
 .ico{width:20px;height:20px;flex:none;color:var(--gold2)}
@@ -360,9 +361,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .alb:hover .c1,.alb:hover .c2{animation:none}
 /* soft gold light drifting behind sections */
 .band{position:relative}
-.band:before{content:"";position:absolute;width:46vw;height:46vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,95,.07),transparent);left:-12vw;top:8%;pointer-events:none;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
-.band:nth-of-type(even):before{left:auto;right:-14vw;animation-duration:26s}
-@keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
+.band:before{content:"";position:absolute;width:46vw;height:46vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,95,.07),transparent);left:0;top:8%;pointer-events:none;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
+.band:nth-of-type(even):before{left:auto;right:0;animation-name:drift2;animation-duration:26s}
+@keyframes drift2{to{transform:translate(-9vw,7vh) scale(1.1)}}
+@keyframes drift{to{transform:translate(9vw,7vh) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.lico *{stroke-dashoffset:0!important}}
 .boot{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px}
 .boot h1{font-size:clamp(44px,8vw,96px)}

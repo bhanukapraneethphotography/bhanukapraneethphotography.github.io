@@ -306,6 +306,436 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .boot{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px}
 .boot h1{font-size:clamp(44px,8vw,96px)}
+
+/* big screens (auto) */
+/* contact photo on big screens: soft fade without a mask, so the edge never breaks into blocks */
+@media(min-width:1800px){.cbg{-webkit-mask:none;mask:none;opacity:1}.cbg img{opacity:.42}
+.cbg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,10,9,.82) 22%,rgba(11,10,9,.4) 48%,rgba(11,10,9,0) 72%)}}
+@media(min-width:1800px){
+html{scroll-padding-top:92px}
+body{font:18.4px/1.65 Manrope,system-ui,sans-serif}
+h2{font-size:clamp(48.3px,6.4vw,96.6px)}
+.band{padding-block:clamp(82.8px,10vw,172.5px);padding-left:max(5vw,18.4px);padding-right:max(5vw,18.4px)}
+.wrap{max-width:1597.1px}
+.lede{font-size:clamp(18.4px,1.4vw,20.7px)}
+.kicker{gap:13.8px;font-size:17.2px;margin-bottom:23px}
+.kicker:before{width:39.1px}
+:focus-visible{border-radius:6.9px}
+.iris .nm{font-size:clamp(20.7px,3vw,32.2px)}
+nav .wrap{gap:18.4px;padding:16.1px max(5vw,18.4px);max-width:1803.2px}
+.logo{font-size:27.6px;gap:13.8px}
+.logo small{font-size:12.6px;margin-top:5.8px}
+.logo img{height:39.1px}
+.iris .nm img{width:min(74vw,644px)}
+.dot{width:18.4px;height:18.4px}
+.links a{padding:11.5px 16.1px;font-size:17.2px;border-radius:1148.8px}
+.links a.btn,.links a.btn:hover{padding:0 25.3px;margin-left:9.2px}
+.btn{gap:11.5px;min-height:62.1px;padding:0 32.2px;border-radius:1148.8px}
+.btn.sm{min-height:50.6px;padding:0 23px;font-size:17.2px}
+.menu{width:55.2px;height:55.2px}
+.menu i{width:20.7px;margin:4.6px auto}
+.panel{padding:0 max(8vw,27.6px);gap:6.9px}
+.panel a{font-size:clamp(50.6px,12vw,82.8px)}
+.shots{width:min(64vw,1219px)}
+.sdots{right:max(5vw,18.4px);bottom:128.8px;gap:6.9px}
+.sdots button{width:52.9px;height:50.6px}
+.sdots button:before{left:4.6px;right:4.6px;top:24.1px}
+.sdots button:after{left:4.6px;right:4.6px;top:24.1px}
+.hin{max-width:1803.2px;padding:138px max(5vw,18.4px) 126.5px}
+.hero h1{font-size:clamp(64.4px,9.6vw,170.2px)}
+.hero .lede{margin-top:32.2px}
+.cta{gap:13.8px;margin-top:41.4px}
+.vf{inset:clamp(18.4px,3vw,41.4px);top:128.8px}
+.vf b{width:39.1px;height:39.1px}
+.read{right:59.8px;top:9.2px;gap:20.7px;font:600 14.9px Manrope,sans-serif}
+.badge{right:max(5vw,18.4px);bottom:50.6px;gap:16.1px;padding:13.8px 20.7px 13.8px 13.8px;border-radius:1148.8px;font-size:16.1px}
+.badge i{width:43.7px;height:43.7px}
+.badge i:before{width:16.1px;height:16.1px}
+.badge b{font-size:17.2px}
+.scrollhint{bottom:25.3px;width:29.9px;height:48.3px;border-radius:16.1px}
+.scrollhint:after{top:9.2px;width:4.6px;height:9.2px}
+.mq{padding:52.9px 0 46px}
+.mq .r2{margin-top:25.3px}
+.mq .r1>*{font-size:clamp(41.4px,4.8vw,80.5px)}
+.mq .pill{border-radius:1148.8px}
+.mq .r2 span{font-size:14.9px;padding:0 29.9px;gap:59.8px}
+.mq .r2 span:after{width:6.9px;height:6.9px}
+.ghead{gap:27.6px}
+.filters{gap:4.6px;padding:5.8px;border-radius:1148.8px}
+.filters button{min-height:50.6px;padding:0 20.7px;border-radius:1148.8px;font-size:17.2px}
+.grid{grid-auto-rows:clamp(172.5px,18vw,276px);gap:16.1px;margin-top:50.6px}
+.ph{border-radius:18.4px}
+.ph .cap{padding:55.2px 18.4px 16.1px;gap:9.2px}
+.ph .cap b{font-size:21.8px}
+.ph .cap small{font-size:14.9px}
+.note{font-size:16.1px;margin-top:20.7px}
+.gsub{font-size:19.5px}
+.albums{gap:clamp(27.6px,4vw,64.4px);margin-top:73.6px}
+.alb:focus-visible{border-radius:25.3px}
+.stack .sc{border-radius:20.7px}
+.ainfo{gap:4.6px;margin-top:34.5px}
+.ainfo .cnt{font-size:13.8px}
+.ainfo b{font-size:clamp(32.2px,2.6vw,43.7px)}
+.ainfo small{font-size:17.2px}
+.agrp{margin-top:82.8px}
+.agrp+.agrp{margin-top:126.5px}
+.ahead{gap:13.8px 27.6px;padding-bottom:18.4px}
+.ahead h3{font-size:clamp(34.5px,3.2vw,52.9px)}
+.ahead span{font-size:18.4px}
+.agrp .albums{margin-top:55.2px}
+.albums.many{gap:64.4px 36.8px}
+.albums.many .ainfo b{font-size:clamp(25.3px,1.9vw,32.2px)}
+.albums.many .ainfo{margin-top:25.3px}
+.ainfo .go{margin-top:13.8px;font-size:17.2px}
+.av-in{max-width:1803.2px;padding:clamp(27.6px,4vw,64.4px) max(5vw,18.4px) 126.5px}
+.av-h{gap:25.3px;margin-bottom:clamp(32.2px,4vw,59.8px)}
+.av-h .kicker{margin-bottom:9.2px}
+.av-h h2{font-size:clamp(46px,6.4vw,105.8px)}
+.av-g{columns:3 322px;column-gap:18.4px}
+.av-p{margin:0 0 18.4px;border-radius:16.1px}
+.av-p .cap{padding:64.4px 18.4px 16.1px}
+.av-p .cap b{font-size:21.8px}
+.aph:before{inset:-18.4px 18.4px 18.4px -18.4px;border-radius:29.9px}
+.aph .im{border-radius:27.6px}
+.aph .tag{left:-20.7px;bottom:34.5px;padding:13.8px 20.7px;border-radius:16.1px;font-size:16.1px}
+.aph .tag b{font-size:17.2px}
+.cbg{width:min(46vw,828px)}
+.lb{padding:18.4px}
+.lb .box{width:min(1196px,100%)}
+.lb .frame{border-radius:20.7px}
+.lb .frame.pic{height:min(76svh,1610px)}
+.lb .bar{gap:11.5px;margin-top:20.7px}
+.lb .bar b{font-size:34.5px}
+.lb .bar small{margin-left:13.8px}
+.ib{width:55.2px;height:55.2px;font-size:21.8px}
+.about{gap:clamp(36.8px,6vw,115px)}
+.about p+p{margin-top:18.4px}
+.vals{gap:13.8px;margin-top:43.7px}
+.vals div{padding:23px;border-radius:18.4px}
+.vals b{font-size:26.4px;margin-bottom:6.9px}
+.vals span{font-size:16.1px}
+.cards{gap:20.7px;margin-top:59.8px}
+.card{border-radius:29.9px;padding:39.1px 34.5px;gap:16.1px}
+.card .tag{font-size:14.9px;padding:6.9px 16.1px;border-radius:1148.8px}
+.card h3{font-size:39.1px}
+.card ul{margin:4.6px 0 0;gap:12.6px}
+.card li{gap:13.8px}
+.card li:before{width:13.8px;height:13.8px;margin-top:6.9px}
+.card .price{padding-top:23px;gap:13.8px}
+.card .price b{font-size:50.6px}
+.card .price small{font-size:14.9px}
+.tiers{gap:13.8px;margin-top:6.9px}
+.tier{gap:13.8px;font-size:17.2px}
+.tier i{height:6.9px;border-radius:10.3px}
+.ask{margin-top:20.7px;gap:23px;padding:32.2px 36.8px;border-radius:29.9px}
+.ask h3{font-size:36.8px}
+.psub{font-size:clamp(32.2px,3vw,46px);margin-top:73.6px}
+.cards.c2{margin-top:27.6px}
+.notes{gap:13.8px;margin-top:20.7px}
+.notes div{padding:20.7px 25.3px;border-radius:18.4px;font-size:17.2px}
+.steps{gap:27.6px;margin-top:80.5px}
+.steps svg.line{top:33.3px;height:4.6px}
+.step i{width:69px;height:69px;font-size:29.9px}
+.step b{font-size:21.8px;margin-top:25.3px}
+.step span{font-size:17.2px}
+.contact .wrap{gap:clamp(36.8px,5vw,92px)}
+.contact h2{font-size:clamp(57.5px,8.4vw,138px)}
+.ways{gap:11.5px}
+.way{gap:18.4px;padding:25.3px 27.6px;border-radius:20.7px}
+footer{padding:34.5px max(5vw,18.4px) 92px;font-size:16.1px}
+footer .wrap{gap:18.4px}
+.way b{gap:11.5px}
+.ico{width:23px;height:23px}
+.soc{gap:11.5px;margin-top:6.9px}
+.soc a{width:48.3px;height:48.3px}
+.draft{bottom:18.4px;font-size:14.9px;padding:9.2px 18.4px;border-radius:1148.8px;max-width:calc(100% - 41.2px)}
+.boot{padding:27.6px}
+.boot h1{font-size:clamp(50.6px,8vw,110.4px)}
+}
+@media(min-width:2300px){
+html{scroll-padding-top:108px}
+body{font:21.6px/1.65 Manrope,system-ui,sans-serif}
+h2{font-size:clamp(56.7px,6.4vw,113.4px)}
+.band{padding-block:clamp(97.2px,10vw,202.5px);padding-left:max(5vw,21.6px);padding-right:max(5vw,21.6px)}
+.wrap{max-width:1874.9px}
+.lede{font-size:clamp(21.6px,1.4vw,24.3px)}
+.kicker{gap:16.2px;font-size:20.2px;margin-bottom:27px}
+.kicker:before{width:45.9px}
+:focus-visible{border-radius:8.1px}
+.iris .nm{font-size:clamp(24.3px,3vw,37.8px)}
+nav .wrap{gap:21.6px;padding:18.9px max(5vw,21.6px);max-width:2116.8px}
+.logo{font-size:32.4px;gap:16.2px}
+.logo small{font-size:14.9px;margin-top:6.8px}
+.logo img{height:45.9px}
+.iris .nm img{width:min(74vw,756px)}
+.dot{width:21.6px;height:21.6px}
+.links a{padding:13.5px 18.9px;font-size:20.2px;border-radius:1348.7px}
+.links a.btn,.links a.btn:hover{padding:0 29.7px;margin-left:10.8px}
+.btn{gap:13.5px;min-height:72.9px;padding:0 37.8px;border-radius:1348.7px}
+.btn.sm{min-height:59.4px;padding:0 27px;font-size:20.2px}
+.menu{width:64.8px;height:64.8px}
+.menu i{width:24.3px;margin:5.4px auto}
+.panel{padding:0 max(8vw,32.4px);gap:8.1px}
+.panel a{font-size:clamp(59.4px,12vw,97.2px)}
+.shots{width:min(64vw,1431px)}
+.sdots{right:max(5vw,21.6px);bottom:151.2px;gap:8.1px}
+.sdots button{width:62.1px;height:59.4px}
+.sdots button:before{left:5.4px;right:5.4px;top:28.4px}
+.sdots button:after{left:5.4px;right:5.4px;top:28.4px}
+.hin{max-width:2116.8px;padding:162px max(5vw,21.6px) 148.5px}
+.hero h1{font-size:clamp(75.6px,9.6vw,199.8px)}
+.hero .lede{margin-top:37.8px}
+.cta{gap:16.2px;margin-top:48.6px}
+.vf{inset:clamp(21.6px,3vw,48.6px);top:151.2px}
+.vf b{width:45.9px;height:45.9px}
+.read{right:70.2px;top:10.8px;gap:24.3px;font:600 17.6px Manrope,sans-serif}
+.badge{right:max(5vw,21.6px);bottom:59.4px;gap:18.9px;padding:16.2px 24.3px 16.2px 16.2px;border-radius:1348.7px;font-size:18.9px}
+.badge i{width:51.3px;height:51.3px}
+.badge i:before{width:18.9px;height:18.9px}
+.badge b{font-size:20.2px}
+.scrollhint{bottom:29.7px;width:35.1px;height:56.7px;border-radius:18.9px}
+.scrollhint:after{top:10.8px;width:5.4px;height:10.8px}
+.mq{padding:62.1px 0 54px}
+.mq .r2{margin-top:29.7px}
+.mq .r1>*{font-size:clamp(48.6px,4.8vw,94.5px)}
+.mq .pill{border-radius:1348.7px}
+.mq .r2 span{font-size:17.6px;padding:0 35.1px;gap:70.2px}
+.mq .r2 span:after{width:8.1px;height:8.1px}
+.ghead{gap:32.4px}
+.filters{gap:5.4px;padding:6.8px;border-radius:1348.7px}
+.filters button{min-height:59.4px;padding:0 24.3px;border-radius:1348.7px;font-size:20.2px}
+.grid{grid-auto-rows:clamp(202.5px,18vw,324px);gap:18.9px;margin-top:59.4px}
+.ph{border-radius:21.6px}
+.ph .cap{padding:64.8px 21.6px 18.9px;gap:10.8px}
+.ph .cap b{font-size:25.7px}
+.ph .cap small{font-size:17.6px}
+.note{font-size:18.9px;margin-top:24.3px}
+.gsub{font-size:23px}
+.albums{gap:clamp(32.4px,4vw,75.6px);margin-top:86.4px}
+.alb:focus-visible{border-radius:29.7px}
+.stack .sc{border-radius:24.3px}
+.ainfo{gap:5.4px;margin-top:40.5px}
+.ainfo .cnt{font-size:16.2px}
+.ainfo b{font-size:clamp(37.8px,2.6vw,51.3px)}
+.ainfo small{font-size:20.2px}
+.agrp{margin-top:97.2px}
+.agrp+.agrp{margin-top:148.5px}
+.ahead{gap:16.2px 32.4px;padding-bottom:21.6px}
+.ahead h3{font-size:clamp(40.5px,3.2vw,62.1px)}
+.ahead span{font-size:21.6px}
+.agrp .albums{margin-top:64.8px}
+.albums.many{gap:75.6px 43.2px}
+.albums.many .ainfo b{font-size:clamp(29.7px,1.9vw,37.8px)}
+.albums.many .ainfo{margin-top:29.7px}
+.ainfo .go{margin-top:16.2px;font-size:20.2px}
+.av-in{max-width:2116.8px;padding:clamp(32.4px,4vw,75.6px) max(5vw,21.6px) 148.5px}
+.av-h{gap:29.7px;margin-bottom:clamp(37.8px,4vw,70.2px)}
+.av-h .kicker{margin-bottom:10.8px}
+.av-h h2{font-size:clamp(54px,6.4vw,124.2px)}
+.av-g{columns:3 378px;column-gap:21.6px}
+.av-p{margin:0 0 21.6px;border-radius:18.9px}
+.av-p .cap{padding:75.6px 21.6px 18.9px}
+.av-p .cap b{font-size:25.7px}
+.aph:before{inset:-21.6px 21.6px 21.6px -21.6px;border-radius:35.1px}
+.aph .im{border-radius:32.4px}
+.aph .tag{left:-24.3px;bottom:40.5px;padding:16.2px 24.3px;border-radius:18.9px;font-size:18.9px}
+.aph .tag b{font-size:20.2px}
+.cbg{width:min(46vw,972px)}
+.lb{padding:21.6px}
+.lb .box{width:min(1404px,100%)}
+.lb .frame{border-radius:24.3px}
+.lb .frame.pic{height:min(76svh,1890px)}
+.lb .bar{gap:13.5px;margin-top:24.3px}
+.lb .bar b{font-size:40.5px}
+.lb .bar small{margin-left:16.2px}
+.ib{width:64.8px;height:64.8px;font-size:25.7px}
+.about{gap:clamp(43.2px,6vw,135px)}
+.about p+p{margin-top:21.6px}
+.vals{gap:16.2px;margin-top:51.3px}
+.vals div{padding:27px;border-radius:21.6px}
+.vals b{font-size:31.1px;margin-bottom:8.1px}
+.vals span{font-size:18.9px}
+.cards{gap:24.3px;margin-top:70.2px}
+.card{border-radius:35.1px;padding:45.9px 40.5px;gap:18.9px}
+.card .tag{font-size:17.6px;padding:8.1px 18.9px;border-radius:1348.7px}
+.card h3{font-size:45.9px}
+.card ul{margin:5.4px 0 0;gap:14.9px}
+.card li{gap:16.2px}
+.card li:before{width:16.2px;height:16.2px;margin-top:8.1px}
+.card .price{padding-top:27px;gap:16.2px}
+.card .price b{font-size:59.4px}
+.card .price small{font-size:17.6px}
+.tiers{gap:16.2px;margin-top:8.1px}
+.tier{gap:16.2px;font-size:20.2px}
+.tier i{height:8.1px;border-radius:12.2px}
+.ask{margin-top:24.3px;gap:27px;padding:37.8px 43.2px;border-radius:35.1px}
+.ask h3{font-size:43.2px}
+.psub{font-size:clamp(37.8px,3vw,54px);margin-top:86.4px}
+.cards.c2{margin-top:32.4px}
+.notes{gap:16.2px;margin-top:24.3px}
+.notes div{padding:24.3px 29.7px;border-radius:21.6px;font-size:20.2px}
+.steps{gap:32.4px;margin-top:94.5px}
+.steps svg.line{top:39.2px;height:5.4px}
+.step i{width:81px;height:81px;font-size:35.1px}
+.step b{font-size:25.7px;margin-top:29.7px}
+.step span{font-size:20.2px}
+.contact .wrap{gap:clamp(43.2px,5vw,108px)}
+.contact h2{font-size:clamp(67.5px,8.4vw,162px)}
+.ways{gap:13.5px}
+.way{gap:21.6px;padding:29.7px 32.4px;border-radius:24.3px}
+footer{padding:40.5px max(5vw,21.6px) 108px;font-size:18.9px}
+footer .wrap{gap:21.6px}
+.way b{gap:13.5px}
+.ico{width:27px;height:27px}
+.soc{gap:13.5px;margin-top:8.1px}
+.soc a{width:56.7px;height:56.7px}
+.draft{bottom:21.6px;font-size:17.6px;padding:10.8px 21.6px;border-radius:1348.7px;max-width:calc(100% - 48.4px)}
+.boot{padding:32.4px}
+.boot h1{font-size:clamp(59.4px,8vw,129.6px)}
+}
+@media(min-width:3200px){
+html{scroll-padding-top:144px}
+body{font:28.8px/1.65 Manrope,system-ui,sans-serif}
+h2{font-size:clamp(75.6px,6.4vw,151.2px)}
+.band{padding-block:clamp(129.6px,10vw,270px);padding-left:max(5vw,28.8px);padding-right:max(5vw,28.8px)}
+.wrap{max-width:2499.8px}
+.lede{font-size:clamp(28.8px,1.4vw,32.4px)}
+.kicker{gap:21.6px;font-size:27px;margin-bottom:36px}
+.kicker:before{width:61.2px}
+:focus-visible{border-radius:10.8px}
+.iris .nm{font-size:clamp(32.4px,3vw,50.4px)}
+nav .wrap{gap:28.8px;padding:25.2px max(5vw,28.8px);max-width:2822.4px}
+.logo{font-size:43.2px;gap:21.6px}
+.logo small{font-size:19.8px;margin-top:9px}
+.logo img{height:61.2px}
+.iris .nm img{width:min(74vw,1008px)}
+.dot{width:28.8px;height:28.8px}
+.links a{padding:18px 25.2px;font-size:27px;border-radius:1798.2px}
+.links a.btn,.links a.btn:hover{padding:0 39.6px;margin-left:14.4px}
+.btn{gap:18px;min-height:97.2px;padding:0 50.4px;border-radius:1798.2px}
+.btn.sm{min-height:79.2px;padding:0 36px;font-size:27px}
+.menu{width:86.4px;height:86.4px}
+.menu i{width:32.4px;margin:7.2px auto}
+.panel{padding:0 max(8vw,43.2px);gap:10.8px}
+.panel a{font-size:clamp(79.2px,12vw,129.6px)}
+.shots{width:min(64vw,1908px)}
+.sdots{right:max(5vw,28.8px);bottom:201.6px;gap:10.8px}
+.sdots button{width:82.8px;height:79.2px}
+.sdots button:before{left:7.2px;right:7.2px;top:37.8px}
+.sdots button:after{left:7.2px;right:7.2px;top:37.8px}
+.hin{max-width:2822.4px;padding:216px max(5vw,28.8px) 198px}
+.hero h1{font-size:clamp(100.8px,9.6vw,266.4px)}
+.hero .lede{margin-top:50.4px}
+.cta{gap:21.6px;margin-top:64.8px}
+.vf{inset:clamp(28.8px,3vw,64.8px);top:201.6px}
+.vf b{width:61.2px;height:61.2px}
+.read{right:93.6px;top:14.4px;gap:32.4px;font:600 23.4px Manrope,sans-serif}
+.badge{right:max(5vw,28.8px);bottom:79.2px;gap:25.2px;padding:21.6px 32.4px 21.6px 21.6px;border-radius:1798.2px;font-size:25.2px}
+.badge i{width:68.4px;height:68.4px}
+.badge i:before{width:25.2px;height:25.2px}
+.badge b{font-size:27px}
+.scrollhint{bottom:39.6px;width:46.8px;height:75.6px;border-radius:25.2px}
+.scrollhint:after{top:14.4px;width:7.2px;height:14.4px}
+.mq{padding:82.8px 0 72px}
+.mq .r2{margin-top:39.6px}
+.mq .r1>*{font-size:clamp(64.8px,4.8vw,126px)}
+.mq .pill{border-radius:1798.2px}
+.mq .r2 span{font-size:23.4px;padding:0 46.8px;gap:93.6px}
+.mq .r2 span:after{width:10.8px;height:10.8px}
+.ghead{gap:43.2px}
+.filters{gap:7.2px;padding:9px;border-radius:1798.2px}
+.filters button{min-height:79.2px;padding:0 32.4px;border-radius:1798.2px;font-size:27px}
+.grid{grid-auto-rows:clamp(270px,18vw,432px);gap:25.2px;margin-top:79.2px}
+.ph{border-radius:28.8px}
+.ph .cap{padding:86.4px 28.8px 25.2px;gap:14.4px}
+.ph .cap b{font-size:34.2px}
+.ph .cap small{font-size:23.4px}
+.note{font-size:25.2px;margin-top:32.4px}
+.gsub{font-size:30.6px}
+.albums{gap:clamp(43.2px,4vw,100.8px);margin-top:115.2px}
+.alb:focus-visible{border-radius:39.6px}
+.stack .sc{border-radius:32.4px}
+.ainfo{gap:7.2px;margin-top:54px}
+.ainfo .cnt{font-size:21.6px}
+.ainfo b{font-size:clamp(50.4px,2.6vw,68.4px)}
+.ainfo small{font-size:27px}
+.agrp{margin-top:129.6px}
+.agrp+.agrp{margin-top:198px}
+.ahead{gap:21.6px 43.2px;padding-bottom:28.8px}
+.ahead h3{font-size:clamp(54px,3.2vw,82.8px)}
+.ahead span{font-size:28.8px}
+.agrp .albums{margin-top:86.4px}
+.albums.many{gap:100.8px 57.6px}
+.albums.many .ainfo b{font-size:clamp(39.6px,1.9vw,50.4px)}
+.albums.many .ainfo{margin-top:39.6px}
+.ainfo .go{margin-top:21.6px;font-size:27px}
+.av-in{max-width:2822.4px;padding:clamp(43.2px,4vw,100.8px) max(5vw,28.8px) 198px}
+.av-h{gap:39.6px;margin-bottom:clamp(50.4px,4vw,93.6px)}
+.av-h .kicker{margin-bottom:14.4px}
+.av-h h2{font-size:clamp(72px,6.4vw,165.6px)}
+.av-g{columns:3 504px;column-gap:28.8px}
+.av-p{margin:0 0 28.8px;border-radius:25.2px}
+.av-p .cap{padding:100.8px 28.8px 25.2px}
+.av-p .cap b{font-size:34.2px}
+.aph:before{inset:-28.8px 28.8px 28.8px -28.8px;border-radius:46.8px}
+.aph .im{border-radius:43.2px}
+.aph .tag{left:-32.4px;bottom:54px;padding:21.6px 32.4px;border-radius:25.2px;font-size:25.2px}
+.aph .tag b{font-size:27px}
+.cbg{width:min(46vw,1296px)}
+.lb{padding:28.8px}
+.lb .box{width:min(1872px,100%)}
+.lb .frame{border-radius:32.4px}
+.lb .frame.pic{height:min(76svh,2520px)}
+.lb .bar{gap:18px;margin-top:32.4px}
+.lb .bar b{font-size:54px}
+.lb .bar small{margin-left:21.6px}
+.ib{width:86.4px;height:86.4px;font-size:34.2px}
+.about{gap:clamp(57.6px,6vw,180px)}
+.about p+p{margin-top:28.8px}
+.vals{gap:21.6px;margin-top:68.4px}
+.vals div{padding:36px;border-radius:28.8px}
+.vals b{font-size:41.4px;margin-bottom:10.8px}
+.vals span{font-size:25.2px}
+.cards{gap:32.4px;margin-top:93.6px}
+.card{border-radius:46.8px;padding:61.2px 54px;gap:25.2px}
+.card .tag{font-size:23.4px;padding:10.8px 25.2px;border-radius:1798.2px}
+.card h3{font-size:61.2px}
+.card ul{margin:7.2px 0 0;gap:19.8px}
+.card li{gap:21.6px}
+.card li:before{width:21.6px;height:21.6px;margin-top:10.8px}
+.card .price{padding-top:36px;gap:21.6px}
+.card .price b{font-size:79.2px}
+.card .price small{font-size:23.4px}
+.tiers{gap:21.6px;margin-top:10.8px}
+.tier{gap:21.6px;font-size:27px}
+.tier i{height:10.8px;border-radius:16.2px}
+.ask{margin-top:32.4px;gap:36px;padding:50.4px 57.6px;border-radius:46.8px}
+.ask h3{font-size:57.6px}
+.psub{font-size:clamp(50.4px,3vw,72px);margin-top:115.2px}
+.cards.c2{margin-top:43.2px}
+.notes{gap:21.6px;margin-top:32.4px}
+.notes div{padding:32.4px 39.6px;border-radius:28.8px;font-size:27px}
+.steps{gap:43.2px;margin-top:126px}
+.steps svg.line{top:52.2px;height:7.2px}
+.step i{width:108px;height:108px;font-size:46.8px}
+.step b{font-size:34.2px;margin-top:39.6px}
+.step span{font-size:27px}
+.contact .wrap{gap:clamp(57.6px,5vw,144px)}
+.contact h2{font-size:clamp(90px,8.4vw,216px)}
+.ways{gap:18px}
+.way{gap:28.8px;padding:39.6px 43.2px;border-radius:32.4px}
+footer{padding:54px max(5vw,28.8px) 144px;font-size:25.2px}
+footer .wrap{gap:28.8px}
+.way b{gap:18px}
+.ico{width:36px;height:36px}
+.soc{gap:18px;margin-top:10.8px}
+.soc a{width:75.6px;height:75.6px}
+.draft{bottom:28.8px;font-size:23.4px;padding:14.4px 28.8px;border-radius:1798.2px;max-width:calc(100% - 64.5px)}
+.boot{padding:43.2px}
+.boot h1{font-size:clamp(79.2px,8vw,172.8px)}
+}
+@media(min-width:2300px){.shots{width:min(62vw,1720px)}}
+@media(min-width:3200px){.shots{width:min(62vw,2300px)}}
 </style>
 </head>
 <body>

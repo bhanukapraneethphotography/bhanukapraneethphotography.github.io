@@ -199,6 +199,16 @@ canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-e
 .av-h{display:flex;align-items:center;gap:22px;margin-bottom:clamp(28px,4vw,52px)}
 .av-h .kicker{margin-bottom:8px}
 .av-h h2{font-size:clamp(40px,6.4vw,92px)}
+.av{overflow-x:hidden;overflow-anchor:none}
+.av-h{position:sticky;top:0;z-index:3;padding:12px 0;transition:padding .35s ease}
+.av-h>div{min-width:0}
+.av-h:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(11,10,9,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,95,.18);opacity:0;transition:opacity .35s ease;z-index:-1;pointer-events:none}
+.av-h h2{transition:font-size .35s ease}
+.av-h.st{padding:10px 0}
+.av-h.st:before{opacity:1}
+.av-h.st .kicker{display:none}
+.av-h.st h2{font-size:clamp(22px,2.2vw,34px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-h.st .ib{width:42px;height:42px;font-size:17px}
 .av-g{columns:3 280px;column-gap:16px}
 .av-p{all:unset;box-sizing:border-box;display:block;position:relative;margin:0 0 16px;break-inside:avoid;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--bg2);box-shadow:0 0 0 1px rgba(212,175,95,.16)}
 .av-p img{width:100%;height:auto;display:block;transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
@@ -914,24 +924,29 @@ function Marquee(){
 
 function Gallery({onOpen}){
  const [open,setOpen]=useState(null);
+ useEffect(()=>{const f=()=>{const h=window.history.state;if(!(h&&h.bpAlb))setOpen(null)};addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
+ const openAlb=k=>{setOpen(k);try{window.history.pushState({bpAlb:1},'')}catch(e){}};
+ const closeAlb=()=>{const h=window.history.state;if(h&&h.bpAlb&&!h.bpLb)window.history.back();else setOpen(null)};
  return html`<section class="band" id="gallery"><div class="wrap">
   <div class="ghead">
    <div><span class="kicker">Albums</span><h2>Moments worth <em>keeping</em></h2></div>
    <p class="gsub">Open an album to see the whole set.</p>
   </div>
   ${GROUPS.map(([gid,gt,gs])=>html`<div key=${gid} class="agrp"><div class="ahead"><h3>${gt}</h3><span>${gs}</span></div>
-  <div class=${'albums'+(gid!=='more'?' many':'')}>${ALBUMS.map((a,k)=>a.group!==gid?null:html`<button key=${a.name} class="alb" type="button" onClick=${()=>setOpen(k)} aria-label=${'Open the '+a.name+' album, '+a.photos.length+' photos'}>
+  <div class=${'albums'+(gid!=='more'?' many':'')}>${ALBUMS.map((a,k)=>a.group!==gid?null:html`<button key=${a.name} class="alb" type="button" onClick=${()=>openAlb(k)} aria-label=${'Open the '+a.name+' album, '+a.photos.length+' photos'}>
     <span class="stack">${a.photos.slice(0,3).map((p,j)=>html`<span key=${j} class=${'sc c'+j}><img src=${p.src} alt="" loading="lazy"/></span>`)}</span>
     <span class="ainfo"><span class="cnt">${a.photos.length} photos</span><b>${a.name}</b><small>${a.tag}</small><span class="go">Open album <span aria-hidden="true">→</span></span></span>
    </button>`)}</div></div>`)}
   
  </div>
- ${open!==null&&html`<${AlbumView} a=${ALBUMS[open]} close=${()=>setOpen(null)} onOpen=${onOpen}/>`}
+ ${open!==null&&html`<${AlbumView} a=${ALBUMS[open]} close=${closeAlb} onOpen=${onOpen}/>`}
  </section>`;
 }
 
 function AlbumView({a,close,onOpen}){
  const ref=useRef();
+ const [st,setSt]=useState(false);
+ useEffect(()=>{const el=ref.current;const f=()=>{const y=el.scrollTop;setSt(v=>v?y>40:y>140)};el.addEventListener('scroll',f,{passive:true});return()=>el.removeEventListener('scroll',f)},[]);
  useEffect(()=>{const prev=document.body.style.overflow;document.body.style.overflow='hidden';const k=e=>{if(e.key==='Escape'&&!document.querySelector('.lb'))close()};addEventListener('keydown',k);ref.current.querySelector('.av-x').focus();return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k)}},[]);
  useLayoutEffect(()=>{if(!g||RM)return;const ctx=g.context(()=>{
   g.fromTo(ref.current,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(150% at 50% 60%)',duration:1.1,ease:'expo.inOut',clearProps:'clipPath'});
@@ -939,7 +954,7 @@ function AlbumView({a,close,onOpen}){
   g.from('.av-p',{y:70,opacity:0,stagger:{amount:.9},duration:1.1,ease:'expo.out',delay:.55});
  },ref);return()=>ctx.revert()},[]);
  return html`<div class="av" ref=${ref} role="dialog" aria-modal="true" aria-label=${a.name+' album'}><div class="av-in">
-  <div class="av-h"><button class="ib av-x" type="button" onClick=${close} aria-label="Back to albums">←</button><div><span class="kicker">${a.tag} · ${a.photos.length} photos</span><h2>${a.name}</h2></div></div>
+  <div class=${'av-h'+(st?' st':'')}><button class="ib av-x" type="button" onClick=${close} aria-label="Back to albums">←</button><div><span class="kicker">${a.tag} · ${a.photos.length} photos</span><h2>${a.name}</h2></div></div>
   <div class="av-g">${a.photos.map((p,j)=>html`<button key=${j} class="av-p" type="button" onClick=${()=>onOpen(a.photos,j)} aria-label=${'View '+p.t}><img src=${p.src} alt=${p.t} width=${p.w} height=${p.h} loading="lazy" decoding="async"/></button>`)}</div>
  </div></div>`;
 }
@@ -1048,14 +1063,17 @@ function App(){
   return()=>{clearTimeout(t);ctx.revert()};
  },[]);
  const [lb,setLb]=useState(null);
+ useEffect(()=>{const f=()=>{const h=window.history.state;if(!(h&&h.bpLb))setLb(null)};addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
+ const openLb=(list,idx)=>{setLb({list,idx});try{window.history.pushState({...(window.history.state||{}),bpLb:1},'')}catch(e){}};
+ const closeLb=()=>{const h=window.history.state;if(h&&h.bpLb)window.history.back();else setLb(null)};
  useLayoutEffect(()=>{if(!g)return;const t=g.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});return()=>t.scrollTrigger&&t.scrollTrigger.kill()},[]);
  return html`<${React.Fragment}>
   ${intro&&html`<${Intro} done=${()=>setIntro(false)}/>`}
   <${Nav}/><${Hero}/><${Marquee}/>
-  <${Gallery} onOpen=${(list,idx)=>setLb({list,idx})}/>
+  <${Gallery} onOpen=${openLb}/>
   <${About}/><${Packages}/><${Process}/><${Contact}/>
   <footer><div class="wrap"><span>© ${new Date().getFullYear()} ${BRAND}</span><span>Island-wide, Sri Lanka · WhatsApp +94 76 730 5420 · bhanukapraneethphotography@gmail.com</span><div class="soc" aria-label="Social links">${SOC.map(w=>html`<a key=${w[0]} href=${w[2]} target="_blank" rel="noopener" aria-label=${w[0]} title=${w[0]}><${Ico} n=${w[0]}/></a>`)}</div></div></footer>
-  ${lb&&html`<${Lightbox} list=${lb.list} idx=${lb.idx} setIdx=${i=>setLb({...lb,idx:i})} close=${()=>setLb(null)}/>`}
+  ${lb&&html`<${Lightbox} list=${lb.list} idx=${lb.idx} setIdx=${i=>setLb({...lb,idx:i})} close=${closeLb}/>`}
  <//>`;
 }
 

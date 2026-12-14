@@ -33,7 +33,7 @@ p{margin:0}
 .star{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 
 /* intro iris */
-.iris{position:fixed;inset:0;z-index:100;background:#050404;--r:0vmax;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));display:grid;place-items:center;pointer-events:none}
+.iris{position:fixed;inset:0;height:100vh;height:100lvh;z-index:100;background:#050404;--r:0vmax;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));display:grid;place-items:center;pointer-events:none}
 .iris .ring{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px var(--gold),0 0 40px 4px rgba(212,175,95,.35)}
 .iris .nm{font-family:Cinzel,serif;font-size:clamp(18px,3vw,28px);letter-spacing:.12em;color:var(--gold2);text-align:center;line-height:1.3}
 .iris .nm small{display:block;font-size:.55em;color:var(--gold)}
@@ -72,10 +72,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn.sm{min-height:44px;padding:0 20px;font-size:15px}
 .menu{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer}
 .menu i{display:block;width:18px;height:1.5px;background:var(--gold2);margin:4px auto;transition:transform .3s}
-.panel{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 max(8vw,24px);gap:6px;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .8s cubic-bezier(.7,0,.2,1);visibility:hidden}
-.panel.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
-.panel a{font-family:"Playfair Display",serif;font-size:clamp(44px,12vw,72px);text-decoration:none;line-height:1.12}
-.panel a:hover{color:var(--gold2)}
+.panel{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:45;background:#080706;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:calc(104px + env(safe-area-inset-top)) max(7vw,22px) calc(30px + env(safe-area-inset-bottom));overflow:hidden;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s;visibility:hidden}
+.panel.open{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.pbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pbg img{width:100%;height:100%;object-fit:cover;object-position:60% 22%;opacity:.2;filter:saturate(.75);transform:scale(1.14);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.panel.open .pbg img{transform:scale(1)}
+.pbg:after{content:"";position:absolute;inset:0;background:radial-gradient(70% 45% at 92% 6%,rgba(212,175,95,.2),transparent 70%),linear-gradient(180deg,#080706 0%,rgba(8,7,6,.5) 34%,rgba(8,7,6,.82) 70%,#080706 100%)}
+.plist{display:flex;flex-direction:column;margin-top:auto}
+.plist a{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid rgba(212,175,95,.15);text-decoration:none;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.plist a:first-child{border-top:1px solid rgba(212,175,95,.15)}
+.plist small{font:700 11px/1 Manrope,sans-serif;letter-spacing:.2em;color:var(--gold);width:24px;flex:none}
+.plist span{flex:1;display:flex;flex-direction:column;min-width:0}
+.plist b{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(30px,8.6vw,46px);line-height:1.08}
+.plist em{font-style:normal;font-size:13px;color:var(--mut);margin-top:3px}
+.plist i{font-style:normal;color:var(--gold2);opacity:.55;font-size:20px;transition:transform .4s,opacity .4s}
+.plist a:hover b,.plist a:active b{color:var(--gold2)}
+.plist a:hover i,.plist a:active i{transform:translateX(6px);opacity:1}
+.pfoot{display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.panel.open .plist a,.panel.open .pfoot{opacity:1;transform:none;transition-delay:calc(.28s + var(--i) * .07s)}
+.pfoot .btn{width:100%}
+.psoc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.psoc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(212,175,95,.28);background:rgba(23,20,16,.6)}
+.psoc a:hover{border-color:var(--gold)}
 @media(max-width:820px){.links{display:none}.menu{display:block}.logo img{height:26px}}
 
 /* hero */
@@ -322,7 +340,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .draft{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;background:rgba(27,24,21,.85);backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--mut);font-size:13px;padding:8px 16px;border-radius:999px;max-width:calc(100% - 32px);text-align:center}
 
 @media(hover:none),(pointer:coarse){.ph{transform:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* line icons */
+.lico{display:block;width:40px;height:40px;color:var(--gold2);overflow:visible}
+.lico *{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.7s cubic-bezier(.65,0,.25,1)}
+.lico.on *{stroke-dashoffset:0}
+.lico.on{animation:glow 4.5s ease-in-out 1.8s infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 7px rgba(243,220,155,.55))}}
+.vals .lico{margin-bottom:14px}
+.notes div{display:flex;gap:14px;align-items:flex-start}
+.notes .lico{width:28px;height:28px;flex:none;margin-top:-2px}
+.step i{flex-direction:column;gap:0}
+.step i .lico{width:26px;height:26px}
+.step i em{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#17130c;font:700 12px/24px Manrope,sans-serif;font-style:normal;text-align:center}
+/* idle motion: album stacks breathe gently */
+.stack .c1{animation:sway1 7s ease-in-out infinite alternate}
+.stack .c2{animation:sway2 8s ease-in-out infinite alternate}
+@keyframes sway1{from{transform:rotate(-5deg) translateX(-5%) scale(.94)}to{transform:rotate(-7deg) translateX(-8%) scale(.94)}}
+@keyframes sway2{from{transform:rotate(6deg) translateX(6%) scale(.9)}to{transform:rotate(8.5deg) translateX(9%) scale(.9)}}
+.alb:hover .c1,.alb:hover .c2{animation:none}
+/* soft gold light drifting behind sections */
+.band{position:relative}
+.band:before{content:"";position:absolute;width:46vw;height:46vw;max-width:780px;max-height:780px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,95,.07),transparent);left:-12vw;top:8%;pointer-events:none;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
+.band:nth-of-type(even):before{left:auto;right:-14vw;animation-duration:26s}
+@keyframes drift{to{transform:translate(9vw,7vh) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.lico *{stroke-dashoffset:0!important}}
 .boot{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px}
 .boot h1{font-size:clamp(44px,8vw,96px)}
 
@@ -776,8 +817,7 @@ const g=window.gsap;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 if(g){g.registerPlugin(window.ScrollTrigger,window.Flip)}
-let SEEN=false;try{SEEN=sessionStorage.getItem('bpIntro')==='1'}catch(e){}
-const INTRO=!!g&&!RM&&!SEEN;
+const INTRO=!!g;
 const openSite=()=>{if(!window.__bpOpen){window.__bpOpen=1;dispatchEvent(new Event('bp:open'))}};
 
 /* ---------- content (placeholder art until real photos arrive) ---------- */
@@ -787,14 +827,14 @@ const HP=[{"src":"photos/import/1/1-DSC04204.jpg","pos":"50% 25%"},{"src":"photo
 const PILLS=["photos/import-thumbs/1/1-DSC03377.jpg","photos/import-thumbs/sehas-birthday/sehas-birthday-DSC04785.jpg"];
 const AD=[{"d":"1","n":"Lilac saree","g":"With a partner","grp":"grad","t":"Graduation · Lilac saree","f":[["1-DSC04204",1707,2560],["1-DSC03377",1707,2560],["1-DSC03378",1661,2560],["1-DSC03379",1668,2560],["1-DSC03380",1739,2560],["1-DSC03382",1707,2560],["1-DSC03383",1707,2560],["1-DSC03385",1707,2560],["1-DSC03386",1607,2560],["1-DSC03388",1707,2560],["1-DSC03390",2104,2560],["1-DSC03392",1707,2560],["1-DSC04177",1707,2560],["1-DSC04178",1707,2560],["1-DSC04187",1696,2560],["1-DSC04191",1707,2560],["1-DSC04219",1707,2560],["1-DSC04227",1568,2560],["1-DSC04236",2560,1707],["1-DSC04249",1707,2560],["1-DSC04257",1432,2560],["1-DSC04263",1707,2560],["1-DSC04265",1707,2560],["1-DSC04267-1",1617,2560],["1-DSC04268",1707,2560]]},{"d":"2","n":"White saree","g":"With family","grp":"grad","t":"Graduation · White saree","f":[["2-DSC03455",1707,2560],["2-DSC03398",1347,2560],["2-DSC03400",1594,2560],["2-DSC03405",1649,2560],["2-DSC03413",1707,2560],["2-DSC03418",1707,2560],["2-DSC03423",1707,2560],["2-DSC03428",1455,2560],["2-DSC03433",1813,2560],["2-DSC03436",1562,2560],["2-DSC03440",1931,2560],["2-DSC03442",2175,2560],["2-DSC03443",2560,2367],["2-DSC03448",1707,2560],["2-DSC03452",1707,2560],["2-DSC03453",1707,2560],["2-DSC03503",1625,2560],["2-DSC03529",1539,2560],["2-DSC03536",1469,2560],["2-DSC03546",1707,2560],["2-DSC03599",1707,2560],["2-DSC03603",1707,2560],["2-DSC03607",1707,2560],["2-DSC03616",1863,2560],["2-DSC03626",1707,2560],["2-DSC03637",1707,2560]]},{"d":"3","n":"Rainbow saree","g":"With family and friends","grp":"grad","t":"Graduation · Rainbow saree","f":[["3-DSC03642",1707,2560],["3-DSC03638",1580,2560],["3-DSC03641",1958,2560],["3-DSC03644",1707,2560],["3-DSC03645",1707,2560],["3-DSC03649",1496,2560],["3-DSC03653",1707,2560],["3-DSC03654",2019,2560],["3-DSC03658",2178,2560],["3-DSC03661",1594,2560],["3-DSC03702",2067,2560],["3-DSC03720",1588,2560],["3-DSC03771",2130,2560],["3-DSC03776",1788,2560],["3-DSC03781",1523,2560],["3-DSC03797",1707,2560],["3-DSC03807",1353,2560],["3-DSC03829",2062,2560]]},{"d":"4","n":"Mustard batik","g":"Convocation day","grp":"grad","t":"Graduation · Mustard batik","f":[["4-DSC03841",1707,2560],["4-DSC03832",1707,2560],["4-DSC03833",1707,2560],["4-DSC03835",1586,2560],["4-DSC03838",1707,2560],["4-DSC03839",1640,2560],["4-DSC03843",1905,2560],["4-DSC03854",1457,2560],["4-DSC03869",1896,2560],["4-DSC03873",1861,2560],["4-DSC03883",1832,2560],["4-DSC04087",2560,1536],["4-DSC04089",2560,1707],["4-DSC04333",1707,2560],["4-DSC04334",1707,2560],["4-DSC04335",1707,2560],["4-DSC04338",1707,2560],["4-DSC04380",1707,2560],["4-DSC04381",2560,1707]]},{"d":"5","n":"White floral saree","g":"With grandmother","grp":"grad","t":"Graduation · White floral saree","f":[["5-DSC03959",1828,2560],["5-DSC03891",1773,2560],["5-DSC03892",1841,2560],["5-DSC03893",1707,2560],["5-DSC03894",1707,2560],["5-DSC03895",1707,2560],["5-DSC03896",1707,2560],["5-DSC03898",1707,2560],["5-DSC03899",1707,2560],["5-DSC03900",1707,2560],["5-DSC03901",1707,2560],["5-DSC03902",1981,2560],["5-DSC03907",1707,2560],["5-DSC03908",1723,2560],["5-DSC03911",1707,2560],["5-DSC03912",1707,2560],["5-DSC03913",1707,2560],["5-DSC03916",1710,2560],["5-DSC03936",2010,2560],["5-DSC03948",1700,2560],["5-DSC03961",1605,2560],["5-DSC03963",1707,2560],["5-DSC03966",1484,2560],["5-DSC03972",1489,2560],["5-DSC03978",1655,2560],["5-DSC03979",1489,2560],["5-DSC03981",1707,2560],["5-DSC04077",2560,2145],["5-DSC04078",2560,1422],["5-DSC04082",2560,1566],["5-DSC04083",2560,1728],["5-DSC04084",2368,2560],["5-DSC04085",1808,2560]]},{"d":"6","n":"White saree, together","g":"With a partner","grp":"grad","t":"Graduation · White saree, together","f":[["6-DSC04039",1868,2560],["6-DSC03982",1707,2560],["6-DSC03984",1489,2560],["6-DSC03985",1503,2560],["6-DSC03986",1431,2560],["6-DSC03988",1709,2560],["6-DSC04003",1452,2560],["6-DSC04007",1712,2560],["6-DSC04010",2560,2412],["6-DSC04015",1869,2560],["6-DSC04016",1924,2560],["6-DSC04022",1761,2560],["6-DSC04031",1948,2560],["6-DSC04037",1764,2560],["6-DSC04041",1707,2560],["6-DSC04042",1707,2560],["6-DSC04043",1942,2560],["6-DSC04044",1707,2560],["6-DSC04046",1600,2560],["6-DSC04047",1919,2560],["6-DSC04050",2560,2014]]},{"d":"7","n":"Pastel saree","g":"With family","grp":"grad","t":"Graduation · Pastel saree","f":[["7-DSC04054",1652,2560],["7-DSC04051",1900,2560],["7-DSC04052",1958,2560],["7-DSC04055",1650,2560],["7-DSC04056",1574,2560],["7-DSC04065",1834,2560],["7-DSC04070",1605,2560],["7-DSC04076",1784,2560],["7-DSC04090",1882,2560],["7-DSC04092",2560,2340],["7-DSC04094",1848,2560],["7-DSC04096",1707,2560],["7-DSC04098",1707,2560],["7-DSC04099",1707,2560],["7-DSC04167",1879,2560]]},{"d":"8","n":"Peach saree","g":"With friends","grp":"grad","t":"Graduation · Peach saree","f":[["8-DSC04102",1719,2560],["8-DSC04100",1585,2560],["8-DSC04105",1707,2560],["8-DSC04106",1644,2560],["8-DSC04107",1649,2560],["8-DSC04111",1570,2560],["8-DSC04125",1382,2560],["8-DSC04142",1853,2560],["8-DSC04146",1538,2560],["8-DSC04148",1814,2560],["8-DSC04157",1707,2560],["8-DSC04159",1707,2560],["8-DSC04160",1707,2560],["8-DSC04161",1707,2560],["8-DSC04162",1707,2560],["8-DSC04164",1707,2560],["8-DSC04165",1707,2560]]},{"d":"9","n":"Pink cotton saree","g":"Convocation day","grp":"grad","t":"Graduation · Pink cotton saree","f":[["9-DSC04341",1559,2560],["9-DSC04170",2560,1551],["9-DSC04173",2560,1809],["9-DSC04174",2560,1802],["9-DSC04176",2560,2246],["9-DSC04273",1579,2560],["9-DSC04274",1385,2560],["9-DSC04275",1707,2560],["9-DSC04278",1627,2560],["9-DSC04284",1370,2560],["9-DSC04289",1707,2560],["9-DSC04310",1707,2560],["9-DSC04312",1707,2560],["9-DSC04313",1707,2560],["9-DSC04314",1436,2560],["9-DSC04318",1707,2560],["9-DSC04319",1707,2560],["9-DSC04320",1707,2560],["9-DSC04327",1707,2560],["9-DSC04345",1617,2560],["9-DSC04359",1653,2560],["9-DSC04370",1340,2560],["9-DSC04374",1798,2560],["9-DSC04377",1643,2560],["9-DSC04383",1707,2560]]},{"d":"10","n":"Red saree","g":"With mother","grp":"grad","t":"Graduation · Red saree","f":[["10-DSC06617",952,1425],["10-DSC06374",1080,1616],["10-DSC06375",944,1413],["10-DSC06378",1080,1616],["10-DSC06381",952,1616],["10-DSC06383",918,1374],["10-DSC06384",1080,1616],["10-DSC06386",1080,1616],["10-DSC06391",1080,1616],["10-DSC06392",886,1386],["10-DSC06401",1080,1449],["10-DSC06404-1",1080,1498],["10-DSC06407",1057,1505],["10-DSC06410",1054,1436],["10-DSC06416",980,1467],["10-DSC06417",1080,1616],["10-DSC06419",948,1395],["10-DSC06422",931,1393],["10-DSC06429",1080,1616],["10-DSC06457",932,1273],["10-DSC06467",1080,1686],["10-DSC06471",913,1481],["10-DSC06473",1080,1616],["10-DSC06521",918,1469],["10-DSC06546",965,1444],["10-DSC06549",1616,1080],["10-DSC06585",1080,1616],["10-DSC06589",1080,1616],["10-DSC06591",1080,1616],["10-DSC06593",1080,1616],["10-DSC06601",1439,1080],["10-DSC06604",1080,1616],["10-DSC06608",1080,1616],["10-DSC06611",1080,1616],["10-DSC06615",1080,1616],["10-DSC06618",1027,1616],["10-DSC06622",1080,1616],["10-DSC06623",1080,1616],["10-DSC06625",859,1286],["10-DSC06628",1080,1616],["10-DSC06926",863,1500],["10-DSC06930",996,1598],["10-DSC06933",1080,1616],["10-DSC06936",1080,1616],["10-DSC06940",1009,1616],["10-DSC06956",1080,1616],["10-DSC06957",1080,1616],["10-DSC06958",962,1440],["10-DSC06959",1080,1616],["10-DSC06963",1080,1616],["10-DSC07010",1080,1616],["10-DSC07012",1080,1616],["10-DSC07025",1080,1616],["10-DSC07027",1080,1616]]},{"d":"11","n":"With parents","g":"Family portraits","grp":"grad","t":"Graduation · With parents","f":[["11-DSC06629",1080,1616],["11-DSC06636",1080,1616],["11-DSC06641",1080,1616],["11-DSC06643",1080,1616],["11-DSC06644",1080,1616],["11-DSC06645",1080,1616],["11-DSC06646",1080,1616],["11-DSC06650",1080,1616],["11-DSC06659",1080,1616],["11-DSC06662",1080,1616],["11-DSC06682",1080,1616],["11-DSC06696",892,1334],["11-DSC06718",1080,1616],["11-DSC06722",1080,1616],["11-DSC06778",1303,1080],["11-DSC06783",1616,1080],["11-DSC06792",1616,1080],["11-DSC06801",1080,1616],["11-DSC06805",1616,1080],["11-DSC06809",1080,1616],["11-DSC06811",1080,1616],["11-DSC06812",1616,1080],["11-DSC06813",1022,1616],["11-DSC06814",1080,1571],["11-DSC06819",1080,1616],["11-DSC06824",1080,1616],["11-DSC06825",1616,1080],["11-DSC06826",1080,1616],["11-DSC06832",854,1350],["11-DSC06839",1048,1244],["11-DSC06857",1080,1616],["11-DSC06868",1026,1596],["11-DSC06879",1080,1616],["11-DSC06883",1080,1616],["11-DSC06894",1080,1616],["11-DSC06900",1035,1616],["11-DSC06917",1080,1603],["11-DSC06947",1080,1616],["11-DSC06965",1185,1616],["11-DSC06966",1080,1616],["11-DSC06969-1",1080,983],["11-DSC06969",1080,1616],["11-DSC06972",1338,1080],["11-DSC06980",1080,1616],["11-DSC06981",1080,1616],["11-DSC06984",1080,1616],["11-DSC06996-1",1616,1080],["11-DSC06996",1160,775],["11-DSC06997",1080,1616],["11-DSC07000",1080,1616],["11-DSC07002",1080,1616],["11-DSC07004",1080,1616],["11-DSC07006",1080,1616],["11-DSC07009",1616,1080],["11-DSC07015",1051,1572],["11-DSC07017",1080,1616],["11-DSC07030",1580,1056],["11-DSC07033",1616,1080],["11-DSC07037",1616,1080],["11-DSC07039",1080,1616]]},{"d":"sehas-birthday","n":"First birthday","g":"Under the sea party","grp":"life","t":"First birthday","f":[["sehas-birthday-DSC04785",2560,1864],["sehas-birthday-DSC04798",1707,2560],["sehas-birthday-DSC04799",2560,1707],["sehas-birthday-DSC04808",1853,2560],["sehas-birthday-DSC04812",2291,2560],["sehas-birthday-DSC04813",1707,2560],["sehas-birthday-DSC04815",1668,2560],["sehas-birthday-DSC04816",1707,2560],["sehas-birthday-DSC04822",1707,2560],["sehas-birthday-DSC04824",1707,2560],["sehas-birthday-DSC04825",1817,2560],["sehas-birthday-DSC04826",1833,2560],["sehas-birthday-DSC04827",1602,2560],["sehas-birthday-DSC04830",1707,2560],["sehas-birthday-DSC04838",1707,2560],["sehas-birthday-DSC04841",1707,2560],["sehas-birthday-DSC04844",1539,2560],["sehas-birthday-DSC04847",1707,2560],["sehas-birthday-DSC04850",1707,2560],["sehas-birthday-DSC04851",1935,2560],["sehas-birthday-DSC04852",1707,2560],["sehas-birthday-DSC04856",1707,2560],["sehas-birthday-DSC04857",1707,2560],["sehas-birthday-DSC04859",1707,2560],["sehas-birthday-DSC04860",1707,2560],["sehas-birthday-DSC04861",1707,2560],["sehas-birthday-DSC04862",1707,2560],["sehas-birthday-DSC04864",1707,2560],["sehas-birthday-DSC04865",1707,2560],["sehas-birthday-DSC04868",1707,2560],["sehas-birthday-DSC04872",1707,2560],["sehas-birthday-DSC04874",1707,2560],["sehas-birthday-DSC04875",1707,2560],["sehas-birthday-DSC04877",1707,2560],["sehas-birthday-DSC04879",1546,2560],["sehas-birthday-DSC04880",1600,2560],["sehas-birthday-DSC04883",1707,2560],["sehas-birthday-DSC04886",1902,2560],["sehas-birthday-DSC04887",2108,2560],["sehas-birthday-DSC04888",1706,2560],["sehas-birthday-DSC04894",1707,2560],["sehas-birthday-DSC04901",1684,2560],["sehas-birthday-DSC04903",1843,2560],["sehas-birthday-DSC04904",1824,2560],["sehas-birthday-DSC04908",1805,2560],["sehas-birthday-DSC04909",1838,2560],["sehas-birthday-DSC04910",1938,2560],["sehas-birthday-DSC04911",1707,2560],["sehas-birthday-DSC04913",2189,2560],["sehas-birthday-DSC04914",1895,2560],["sehas-birthday-DSC04916",1707,2560],["sehas-birthday-DSC04917",2133,2560],["sehas-birthday-DSC04919",1882,2560],["sehas-birthday-DSC04920",1884,2560],["sehas-birthday-DSC04930",2001,2560],["sehas-birthday-DSC04936",1826,2560],["sehas-birthday-DSC04942",2385,2560],["sehas-birthday-DSC04944",2056,2560],["sehas-birthday-DSC04949",2094,2560],["sehas-birthday-DSC04952",1958,2560],["sehas-birthday-DSC04954",1707,2560],["sehas-birthday-DSC04955",1706,2560],["sehas-birthday-DSC04956",2192,2560],["sehas-birthday-DSC04959",2155,2560],["sehas-birthday-DSC04966",2560,1707],["sehas-birthday-DSC04967",2560,2224],["sehas-birthday-DSC04976",2560,1720],["sehas-birthday-DSC04979",2560,1780],["sehas-birthday-DSC04985",2560,1707],["sehas-birthday-DSC04987",2527,2560],["sehas-birthday-DSC04990",1707,2560],["sehas-birthday-DSC04991",1707,2560],["sehas-birthday-DSC04994",2560,1707],["sehas-birthday-DSC04996",2560,1707],["sehas-birthday-DSC04997",2560,2475],["sehas-birthday-DSC05000",1707,2560],["sehas-birthday-DSC05002",2182,2560],["sehas-birthday-DSC05006",2560,1905],["sehas-birthday-DSC05007",2560,1707],["sehas-birthday-DSC05009",2304,2560],["sehas-birthday-DSC05010",2405,2560],["sehas-birthday-DSC05011",1806,2560],["sehas-birthday-DSC05012",1975,2560],["sehas-birthday-DSC05013",1707,2560],["sehas-birthday-DSC05018",1990,2560],["sehas-birthday-DSC05020",1718,2560],["sehas-birthday-DSC05022",1707,2560],["sehas-birthday-DSC05023",2560,2136],["sehas-birthday-DSC05024",2560,1931],["sehas-birthday-DSC05027",2560,1707],["sehas-birthday-DSC05030",2494,2560],["sehas-birthday-DSC05033",1707,2560],["sehas-birthday-DSC05037",2560,1707],["sehas-birthday-DSC05040",2560,1707],["sehas-birthday-DSC05043",1933,2560],["sehas-birthday-DSC05046",1693,2560]]},{"d":"birthday","n":"Birthday by the lake","g":"Birthday shoot with friends","grp":"life","t":"Birthday by the lake","f":[["birthday-DSC05992",1707,2560],["birthday-DSC05970",2560,1707],["birthday-DSC05973",2560,1707],["birthday-DSC05974",2560,1707],["birthday-DSC05976",2560,1707],["birthday-DSC05977",2560,1707],["birthday-DSC05978",1707,2560],["birthday-DSC05981",1707,2560],["birthday-DSC05983",1707,2560],["birthday-DSC05987",1861,2560],["birthday-DSC05989",1707,2560],["birthday-DSC05990",1707,2560],["birthday-DSC05993",1707,2560],["birthday-DSC05996",1710,2560],["birthday-DSC05997",1707,2560],["birthday-DSC05999",1707,2560],["birthday-DSC06000",1707,2560],["birthday-DSC06001",2560,1707],["birthday-DSC06002",2560,1795],["birthday-DSC06007",2560,1713],["birthday-DSC06008",2560,1681],["birthday-DSC06009",1707,2560],["birthday-DSC06010",2560,1707],["birthday-DSC06023",1707,2560],["birthday-DSC06026",2560,1707],["birthday-DSC06030",2560,1707],["birthday-DSC06033",2560,1707],["birthday-DSC06037",1707,2560],["birthday-DSC06038",2560,1707],["birthday-DSC06040",1707,2560],["birthday-DSC06041",1706,2560],["birthday-DSC06044",1707,2560],["birthday-DSC06050",1707,2560],["birthday-DSC06064",1707,2560],["birthday-DSC06065",1707,2560],["birthday-DSC06069",1707,2560],["birthday-DSC06074",1707,2560],["birthday-DSC06078",2026,2560],["birthday-DSC06082",1707,2560],["birthday-DSC06084",1707,2560],["birthday-DSC06088",2560,1707],["birthday-DSC06089",2560,1707],["birthday-DSC06090",2560,1707],["birthday-DSC06096",2560,1707],["birthday-IMG_3966",1707,2560],["birthday-IMG_3967",1707,2560],["birthday-IMG_3968",2560,1707],["birthday-IMG_3969",2560,1707]]},{"d":"baby","n":"Baby portraits","g":"A morning in the hills","grp":"life","t":"Baby portraits","f":[["baby-DSC05541",1944,2560],["baby-DSC05511",1707,2560],["baby-DSC05512",1789,2560],["baby-DSC05515",1707,2560],["baby-DSC05516",1952,2560],["baby-DSC05522",1658,2560],["baby-DSC05533",1755,2560],["baby-DSC05539",1666,2560],["baby-DSC05549",1704,2560],["baby-DSC05555",1958,2560],["baby-DSC05559",2109,2560],["baby-DSC05560",1475,2560],["baby-DSC05582",1469,2560],["baby-DSC05627",1645,2560],["baby-DSC05628",1955,2560],["baby-DSC05629",1652,2560],["baby-DSC05632",1707,2560],["baby-DSC05638",1924,2560],["baby-DSC05642",1762,2560],["baby-DSC05645",1592,2560],["baby-DSC05649",1620,2560],["baby-DSC05652",1707,2560],["baby-DSC05673",2560,1707],["baby-DSC05679",1707,2560],["baby-DSC05682",1928,2560],["baby-DSC05685",1681,2560],["baby-DSC05691",1856,2560],["baby-DSC05712",2560,1952],["baby-DSC05716",2560,1789],["baby-DSC05717",2560,1917]]},{"d":"family","n":"Family trip","g":"Family portraits","grp":"life","t":"Family trip","f":[["family-DSC05336",2560,1829],["family-DSC05306",2560,2145],["family-DSC05314",1893,2560],["family-DSC05316",1707,2560],["family-DSC05322",1707,2560],["family-DSC05327",2344,2560],["family-DSC05449",1707,2560],["family-DSC05454",2560,1707],["family-DSC05463",2360,2560],["family-DSC05491",2560,1707],["family-DSC05495",2560,2200],["family-DSC05508",1707,2560],["family-DSC05510",1707,2560],["family-DSC05630",1707,2560],["family-DSC05634",1707,2560],["family-DSC05655",1984,2560],["family-DSC05663",1859,2560],["family-DSC05667",2560,2416],["family-DSC05690",1707,2560],["family-DSC05696-1Nqkm_",1213,1553],["family-DSC05696",1666,2258],["family-DSC05714",2560,1707],["family-DSC05731",2560,1786],["family-DSC05739",2560,1707],["family-DSC05743",1588,2560],["family-DSC05820",1707,2560],["family-DSC05856",1707,2560]]},{"d":"street-2","n":"People of Colombo","g":"Street portraits at Galle Face","grp":"more","t":"People of Colombo","f":[["street-2-DSC05125",1707,2560],["street-2-DSC05123",2560,1707],["street-2-DSC05130",2372,2560],["street-2-DSC05132",1707,2560],["street-2-DSC05140",1707,2560],["street-2-DSC05147",1565,2560],["street-2-DSC05150",1707,2560],["street-2-DSC05156",1707,2560],["street-2-DSC05161",1707,2560],["street-2-DSC05162",1571,2560],["street-2-DSC05167",1707,2560],["street-2-DSC05179",1602,2560],["street-2-DSC05185",1707,2560],["street-2-DSC05189",1707,2560],["street-2-DSC05193",1707,2560],["street-2-DSC05196",1707,2560],["street-2-DSC05199",1707,2560],["street-2-DSC05206",1707,2560],["street-2-DSC05208",1707,2560],["street-2-DSC05213",1707,2560],["street-2-DSC05215",1707,2560],["street-2-DSC05220",1707,2560],["street-2-DSC05225",1707,2560],["street-2-DSC05228",1707,2560],["street-2-DSC05231",1707,2560],["street-2-DSC05236",1707,2560],["street-2-DSC05246",1707,2560],["street-2-DSC05253",1707,2560],["street-2-DSC05262",1707,2560]]},{"d":"fashion","n":"Street Fashion","g":"Lifestyle shoot","grp":"more","t":"Street Fashion","f":[["fashion-DSC04389",1596,2560],["fashion-DSC04390",1549,2560],["fashion-DSC04392",1885,2560],["fashion-DSC04394",1794,2560],["fashion-DSC04395",1710,2560],["fashion-DSC04396",1511,2560],["fashion-DSC04397-1",2053,2560],["fashion-DSC04398",1711,2560],["fashion-DSC04399",1781,2560],["fashion-DSC04402",1546,2560],["fashion-DSC04404",1707,2560],["fashion-DSC04405",1707,2560],["fashion-DSC04406",1707,2560],["fashion-DSC04408",1919,2560],["fashion-DSC04411",1659,2560],["fashion-DSC04412",1767,2560],["fashion-DSC04414",1707,2560],["fashion-DSC04415",1707,2560],["fashion-DSC04416",1707,2560],["fashion-DSC04417",1568,2560],["fashion-DSC04419",1893,2560],["fashion-DSC04420",1653,2560],["fashion-DSC04421",1646,2560],["fashion-DSC04423",1597,2560],["fashion-DSC04424",1707,2560],["fashion-DSC04425",1707,2560],["fashion-DSC04426",1707,2560],["fashion-DSC04428",1912,2560],["fashion-DSC04431",1707,2560],["fashion-DSC04432",1707,2560],["fashion-DSC04433",1707,2560],["fashion-DSC04435",1707,2560],["fashion-DSC04437",1573,2560],["fashion-DSC04438",1707,2560],["fashion-DSC04441",2240,2560],["fashion-DSC04443",1707,2560],["fashion-DSC04447",1559,2560]]},{"d":"plane","n":"Planes","g":"Plane spotting","grp":"more","t":"Planes","f":[["plane-IMG_6425",2560,2181],["plane-DSC07046",2560,2281],["plane-DSC07087",2560,2084],["plane-DSC07107",2560,2311],["plane-DSC07118",2359,2560],["plane-DSC07120",2560,1837],["plane-DSC07121",2560,2052],["plane-DSC07125",2560,1732],["plane-DSC07130",2560,2194],["plane-DSC07139",2560,1397],["plane-DSC07160",2560,2521],["plane-IMG_6426",2560,2534],["plane-IMG_6427",2560,2534]]}];
 const ALBUMS=AD.map(a=>({name:a.n,tag:a.g,group:a.grp,photos:a.f.map(([f,w,h])=>({src:'photos/import-thumbs/'+a.d+'/'+f+'.jpg',full:'photos/import/'+a.d+'/'+f+'.jpg',t:a.t,w,h,nh:h}))}));
-const GROUPS=[['grad','Graduation','Every convocation is someone’s big day.'],['life','Birthdays & family','Birthdays, little ones and family days out.'],['more','More work','Street portraits, fashion and the sky.']];
+const GROUPS=[['grad','Graduation','Years of hard work, one proud walk.'],['life','Birthdays & family','Little candles, big laughs and the people who matter.'],['more','More work','Street stories, fashion and the open sky.']];
 const PK=[
- ['Graduation · individual','Most booked','Your day on campus, with your family in the frame too.','4,000',['25+ fully edited photos','Family photos included','Online gallery in about 5 days']],
- ['Couple','','Two of you, one relaxed shoot, plenty of real moments.','7,500',['40+ fully edited photos','Natural, guided posing','Delivered as an online gallery']]
+ ['Graduation · individual','Most booked','Your proud day on campus, with the family who got you there.','4,000',['25+ fully edited photos','Family photos included','Online gallery in about 5 days']],
+ ['Couple','','Just the two of you, one easy shoot, and moments you’ll want to frame.','7,500',['40+ fully edited photos','Natural, guided posing','Delivered as an online gallery']]
 ];
-const EV=[['Portrait session','A relaxed, guided portrait shoot.','12,000'],['Birthday','Birthday party coverage, with flash for indoor venues.','15,000'],['Small event','Small events and get-togethers, with flash for indoor venues.','12,000']];
+const EV=[['Portrait session','A relaxed, guided session that shows the real you.','12,000'],['Birthday','Every candle, every laugh, with flash for indoor venues.','15,000'],['Small event','Get-togethers and small celebrations, with flash for indoor venues.','12,000']];
 const TIERS=[['2 people',3500],['3 to 4 people',3000],['5 to 6 people',2500]];
-const STEPS=[['Message on WhatsApp','Share your date, your venue and who is joining.'],['Confirm the date','A 30% advance holds your slot.'],['Shoot day','Relaxed, guided and full of real smiles.'],['Online gallery','Fully edited photos, delivered fast.']];
+const STEPS=[['Say hello on WhatsApp','Tell me your date, your venue and who’s joining.','chat'],['Lock in your date','A 30% advance holds your slot.','cal'],['Shoot day','Relax, laugh and leave the rest to me.','cam'],['Your gallery arrives','Fully edited photos, delivered fast.','gal']];
 const FB='https://www.facebook.com/profile.php?id=61587222004015',IG='https://www.instagram.com/bhanukapraneethphotography/',YT='https://www.youtube.com/@BhanukaPraneethPhotography',TT='https://www.tiktok.com/@bhanuka_photography',MAIL='mailto:bhanukapraneethphotography@gmail.com';
 const WAYS=[['WhatsApp','+94 76 730 5420',WA],['Instagram','@bhanukapraneethphotography',IG],['Facebook','Bhanuka Praneeth Photography',FB],['TikTok','@bhanuka_photography',TT],['YouTube','@BhanukaPraneethPhotography',YT],['Email','bhanukapraneethphotography@gmail.com',MAIL],['Where','Island-wide across Sri Lanka','']];
 const ICO={
@@ -807,6 +847,17 @@ const ICO={
 };
 const Ico=({n})=>html`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:ICO[n]||''}}></svg>`;
 const SOC=WAYS.filter(w=>w[2]);
+const LI={
+ sun:'<circle cx="12" cy="12" r="4.2" pathLength="1"/><path pathLength="1" d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+ smile:'<circle cx="12" cy="12" r="8.6" pathLength="1"/><path pathLength="1" d="M8.2 14.2c1 1.5 2.3 2.2 3.8 2.2s2.8-.7 3.8-2.2"/><path pathLength="1" d="M9 9.6v.6M15 9.6v.6"/>',
+ bolt:'<path pathLength="1" d="M13.2 2.8 5.6 13.2h5.6l-1 8 7.6-10.4h-5.6l1-8Z"/>',
+ rain:'<path pathLength="1" d="M3.2 12a8.8 8.8 0 0 1 17.6 0Z"/><path pathLength="1" d="M12 12v6.6a2 2 0 0 1-4 0"/>',
+ cal:'<rect x="3.6" y="5" width="16.8" height="15.2" rx="3" pathLength="1"/><path pathLength="1" d="M3.6 9.8h16.8M8.2 3v4M15.8 3v4M8.6 14.2l2.2 2.2 4.6-4.6"/>',
+ chat:'<path pathLength="1" d="M12 3.6a8.4 8.4 0 0 0-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1 0 12 3.6Z"/><path pathLength="1" d="M8.4 12h.1M12 12h.1M15.6 12h.1"/>',
+ cam:'<path pathLength="1" d="M3.4 8.6a2 2 0 0 1 2-2h2.4l1.6-2.2h5.2l1.6 2.2h2.4a2 2 0 0 1 2 2v9.2a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.6" pathLength="1"/>',
+ gal:'<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.6" pathLength="1"/><path pathLength="1" d="m3.6 16.4 4.8-4.8 3.6 3.6 2.4-2.4 6 6"/><circle cx="15.6" cy="8.8" r="1.5" pathLength="1"/>'
+};
+const LIco=({n})=>html`<svg class=${'lico'+(RM||!g?' on':'')} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:LI[n]||''}}></svg>`;
 
 /* ---------- helpers ---------- */
 
@@ -814,7 +865,9 @@ function Intro({done}){
  const ref=useRef();
  useLayoutEffect(()=>{
   const el=ref.current,q=k=>el.querySelector(k);
-  try{sessionStorage.setItem('bpIntro','1')}catch(e){}
+  if(RM){q('.bar').style.transform='none';q('.tg').style.opacity=1;
+   const t1=setTimeout(()=>{openSite();el.style.opacity=0},1800),t2=setTimeout(done,2300);
+   return()=>{clearTimeout(t1);clearTimeout(t2);openSite()}}
   const tl=g.timeline({onComplete:done});
   tl.set(el,{'--r':'0vmax'})
     .fromTo(q('.lw img'),{clipPath:'inset(0 100% 0 0)',opacity:.2},{clipPath:'inset(0 0% 0 0)',opacity:1,duration:.75,ease:'power3.inOut'},.05)
@@ -840,6 +893,7 @@ function Nav(){
  useEffect(()=>{const f=()=>setSolid(scrollY>40);f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[]);
  useEffect(()=>{document.body.style.overflow=open?'hidden':''},[open]);
  const L=[['#gallery','Albums'],['#about','About'],['#packages','Packages'],['#process','Process']];
+ const M=[['#gallery','Albums','Graduations, birthdays and more'],['#about','About','The photographer behind the lens'],['#packages','Packages','Prices and what’s included'],['#process','Process','How booking works'],['#contact','Contact','Let’s plan your shoot']];
  return html`<${React.Fragment}>
   <div class="prog"></div>
   <nav class=${solid?'solid':''} aria-label="Main"><div class="wrap">
@@ -847,7 +901,12 @@ function Nav(){
    <ul class="links">${L.map(([h,t])=>html`<li key=${h}><a href=${h}>${t}</a></li>`)}<li><a class="btn sm" href="#contact"><span>Book a shoot</span></a></li></ul>
    <button class="menu" aria-label=${open?'Close menu':'Open menu'} aria-expanded=${open} onClick=${()=>setOpen(!open)}><i style=${open?{transform:'translateY(3px) rotate(45deg)'}:null}></i><i style=${open?{transform:'translateY(-3px) rotate(-45deg)'}:null}></i></button>
   </div></nav>
-  <div class=${'panel'+(open?' open':'')} aria-hidden=${!open}>${[...L,['#contact','Contact']].map(([h,t])=>html`<a key=${h} href=${h} tabIndex=${open?0:-1} onClick=${()=>setOpen(false)}>${t}</a>`)}</div>
+  <div class=${'panel'+(open?' open':'')} aria-hidden=${!open}>
+   <div class="pbg"><img src=${HP[0].src} alt="" loading="lazy" decoding="async"/></div>
+   <div class="plist">${M.map(([h,t,d],i)=>html`<a key=${h} href=${h} style=${{'--i':i}} tabIndex=${open?0:-1} onClick=${()=>setOpen(false)}><small>${'0'+(i+1)}</small><span><b>${t}</b><em>${d}</em></span><i aria-hidden="true">→</i></a>`)}</div>
+   <div class="pfoot" style=${{'--i':M.length}}><a class="btn" href=${WA} target="_blank" rel="noopener" tabIndex=${open?0:-1}><span>Book on WhatsApp</span><span aria-hidden="true">→</span></a>
+    <div class="psoc">${SOC.map(w=>html`<a key=${w[0]} href=${w[2]} target="_blank" rel="noopener" aria-label=${w[0]} tabIndex=${open?0:-1}><${Ico} n=${w[0]}/></a>`)}</div></div>
+  </div>
  <//>`;
 }
 
@@ -897,7 +956,7 @@ function Hero(){
   <div class="hin">
    <span class="kicker">Photographer · island-wide in Sri Lanka</span>
    <h1><span class="ln"><span>Your big day,</span></span><span class="ln"><span><em>kept in light.</em></span></span></h1>
-   <p class="lede">Natural, bright photos full of real smiles. Relaxed graduation, portrait, birthday and small event shoots, anywhere in Sri Lanka.</p>
+   <p class="lede">Soft, natural light and real smiles, in photos that feel just like the day did. Graduations, portraits, birthdays and small events, anywhere in Sri Lanka.</p>
    <div class="cta">
     <a class="btn" href=${WA} target="_blank" rel="noopener"><span>Book on WhatsApp</span><span aria-hidden="true">→</span></a>
     <a class="btn ghost" href="#gallery"><span>See the work</span></a>
@@ -925,33 +984,39 @@ function Marquee(){
 function Gallery({onOpen}){
  const [open,setOpen]=useState(null);
  useEffect(()=>{const f=()=>{const h=window.history.state;if(!(h&&h.bpAlb))setOpen(null)};addEventListener('popstate',f);return()=>removeEventListener('popstate',f)},[]);
- const openAlb=k=>{setOpen(k);try{window.history.pushState({bpAlb:1},'')}catch(e){}};
+ const [org,setOrg]=useState('50% 60%');
+ const openAlb=(k,e)=>{if(e&&e.clientX!=null&&e.clientX+e.clientY>0)setOrg(e.clientX+'px '+e.clientY+'px');setOpen(k);try{window.history.pushState({bpAlb:1},'')}catch(e){}};
  const closeAlb=()=>{const h=window.history.state;if(h&&h.bpAlb&&!h.bpLb)window.history.back();else setOpen(null)};
  return html`<section class="band" id="gallery"><div class="wrap">
   <div class="ghead">
    <div><span class="kicker">Albums</span><h2>Moments worth <em>keeping</em></h2></div>
-   <p class="gsub">Open an album to see the whole set.</p>
+   <p class="gsub">Step inside an album and live the whole day again.</p>
   </div>
   ${GROUPS.map(([gid,gt,gs])=>html`<div key=${gid} class="agrp"><div class="ahead"><h3>${gt}</h3><span>${gs}</span></div>
-  <div class=${'albums'+(gid!=='more'?' many':'')}>${ALBUMS.map((a,k)=>a.group!==gid?null:html`<button key=${a.name} class="alb" type="button" onClick=${()=>openAlb(k)} aria-label=${'Open the '+a.name+' album, '+a.photos.length+' photos'}>
+  <div class=${'albums'+(gid!=='more'?' many':'')}>${ALBUMS.map((a,k)=>a.group!==gid?null:html`<button key=${a.name} class="alb" type="button" onClick=${e=>openAlb(k,e)} aria-label=${'Open the '+a.name+' album, '+a.photos.length+' photos'}>
     <span class="stack">${a.photos.slice(0,3).map((p,j)=>html`<span key=${j} class=${'sc c'+j}><img src=${p.src} alt="" loading="lazy"/></span>`)}</span>
     <span class="ainfo"><span class="cnt">${a.photos.length} photos</span><b>${a.name}</b><small>${a.tag}</small><span class="go">Open album <span aria-hidden="true">→</span></span></span>
    </button>`)}</div></div>`)}
   
  </div>
- ${open!==null&&html`<${AlbumView} a=${ALBUMS[open]} close=${closeAlb} onOpen=${onOpen}/>`}
+ ${open!==null&&html`<${AlbumView} a=${ALBUMS[open]} org=${org} close=${closeAlb} onOpen=${onOpen}/>`}
  </section>`;
 }
 
-function AlbumView({a,close,onOpen}){
+function AlbumView({a,org,close,onOpen}){
  const ref=useRef();
  const [st,setSt]=useState(false);
  useEffect(()=>{const el=ref.current;const f=()=>{const y=el.scrollTop;setSt(v=>v?y>40:y>140)};el.addEventListener('scroll',f,{passive:true});return()=>el.removeEventListener('scroll',f)},[]);
  useEffect(()=>{const prev=document.body.style.overflow;document.body.style.overflow='hidden';const k=e=>{if(e.key==='Escape'&&!document.querySelector('.lb'))close()};addEventListener('keydown',k);ref.current.querySelector('.av-x').focus();return()=>{document.body.style.overflow=prev;removeEventListener('keydown',k)}},[]);
  useLayoutEffect(()=>{if(!g||RM)return;const ctx=g.context(()=>{
-  g.fromTo(ref.current,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(150% at 50% 60%)',duration:1.1,ease:'expo.inOut',clearProps:'clipPath'});
+  const o=org||'50% 60%';
+  g.fromTo(ref.current,{clipPath:'circle(0% at '+o+')'},{clipPath:'circle(150% at '+o+')',duration:1.15,ease:'expo.inOut',clearProps:'clipPath'});
   g.from('.av-h>*',{y:30,opacity:0,stagger:.08,duration:.9,ease:'expo.out',delay:.45});
-  g.from('.av-p',{y:70,opacity:0,stagger:{amount:.9},duration:1.1,ease:'expo.out',delay:.55});
+  const ST=window.ScrollTrigger,ps=ref.current.querySelectorAll('.av-p');
+  if(ST){g.set(ps,{opacity:0,y:60,scale:.96,clipPath:'inset(14% 0% 0% 0% round 14px)'});
+   ST.batch(ps,{scroller:ref.current,start:'top 96%',once:true,onEnter:b=>g.to(b,{opacity:1,y:0,scale:1,clipPath:'inset(0% 0% 0% 0% round 14px)',duration:1.1,ease:'expo.out',stagger:.07,delay:.35,clearProps:'transform,opacity,clipPath'})});
+   setTimeout(()=>ST.refresh(),500)}
+  else g.from(ps,{y:70,opacity:0,stagger:{amount:.9},duration:1.1,ease:'expo.out',delay:.55});
  },ref);return()=>ctx.revert()},[]);
  return html`<div class="av" ref=${ref} role="dialog" aria-modal="true" aria-label=${a.name+' album'}><div class="av-in">
   <div class=${'av-h'+(st?' st':'')}><button class="ib av-x" type="button" onClick=${close} aria-label="Back to albums">←</button><div><span class="kicker">${a.tag} · ${a.photos.length} photos</span><h2>${a.name}</h2></div></div>
@@ -986,16 +1051,16 @@ function About(){
   <div>
    <span class="kicker">About</span>
    <h2>Hello, I'm <em>Bhanuka.</em></h2>
-   <p class="lede" style=${{marginTop:'24px'}}>I photograph graduations, portraits, birthdays and small events across Sri Lanka. My style is natural and bright, and my shoots are relaxed, so the smiles you see are real ones.</p>
-   <p class="lede">I shoot on Sony mirrorless with portrait lenses, and bring flash for indoor events. Every photo you get is fully edited and delivered as an online gallery.</p>
-   <div class="vals"><div><b>Natural & bright</b><span>Clean, soft colour that stays true to the day.</span></div><div><b>Relaxed shoots</b><span>Easy guidance, real smiles.</span></div><div><b>Fast delivery</b><span>Fully edited photos in an online gallery.</span></div></div>
+   <p class="lede" style=${{marginTop:'24px'}}>I love the moments between the poses: the proud glance, the shared laugh, the hug that lasts a second longer. I photograph graduations, portraits, birthdays and small events across Sri Lanka, and I keep every shoot relaxed so the smiles stay real.</p>
+   <p class="lede">I shoot on Sony mirrorless with portrait lenses and bring flash for indoor events. Every photo is carefully edited and delivered to you in an online gallery.</p>
+   <div class="vals"><div><${LIco} n="sun"/><b>Natural & bright</b><span>Soft, true-to-life colour that stays beautiful for years.</span></div><div><${LIco} n="smile"/><b>Relaxed shoots</b><span>Gentle guidance, so you can just be yourself.</span></div><div><${LIco} n="bolt"/><b>Fast delivery</b><span>Your fully edited gallery, delivered fast.</span></div></div>
   </div>
  </div></section>`;
 }
 
 function Packages(){
  return html`<section class="band" id="packages"><div class="wrap">
-  <span class="kicker">Packages</span><h2>Pick the shoot that <em>fits</em></h2>
+  <span class="kicker">Packages</span><h2>Find the shoot that feels like <em>you</em></h2>
   <div class="cards">${PK.map((p,i)=>html`<article key=${i} class=${'card'+(p[1]?' hot':'')}>
    ${p[1]&&html`<span class="tag">${p[1]}</span>`}
    <h3>${p[0]}</h3><p>${p[2]}</p>
@@ -1003,18 +1068,18 @@ function Packages(){
    <div class="price"><div><small>LKR</small><b>${p[3]}</b></div><a class=${'btn sm'+(p[1]?'':' ghost')} href=${WA} target="_blank" rel="noopener"><span>Book</span></a></div>
   </article>`)}
    <article class="card">
-    <h3>Group graduation</h3><p>Shoot with your friends and share the cost. Price is per person.</p>
+    <h3>Group graduation</h3><p>Celebrate with your friends and share the cost. Price is per person.</p>
     <div class="tiers">${TIERS.map(t=>html`<div class="tier" key=${t[0]}><span>${t[0]}</span><i style=${{width:(t[1]/3500*100)+'%'}}></i><b>LKR ${t[1].toLocaleString('en-US')}</b></div>`)}</div>
     <div class="price"><small>Bigger group? Ask for a quote.</small><a class="btn sm ghost" href=${WA} target="_blank" rel="noopener"><span>Book</span></a></div>
    </article>
   </div>
   <h3 class="psub">Portraits & events</h3>
-  <p class="lede">I cover portraits, birthdays and small events. I do not take weddings or other large events.</p>
+  <p class="lede">Portraits, birthdays and small events are what I love most. I don’t cover weddings or other large events.</p>
   <div class="cards c2">${EV.map(e=>html`<article key=${e[0]} class="card">
    <h3>${e[0]}</h3><p>${e[1]}</p>
    <div class="price"><div><small>From LKR</small><b>${e[2]}</b></div><a class="btn sm ghost" href=${WA} target="_blank" rel="noopener"><span>Book</span></a></div>
   </article>`)}</div>
-  <div class="notes"><div><b>Rain on the day?</b> We move to the next free date at no extra cost.</div><div><b>Booking:</b> a 30% advance confirms your date.</div></div>
+  <div class="notes"><div><${LIco} n="rain"/><span><b>Rain on the day?</b> We move to the next free date at no extra cost.</span></div><div><${LIco} n="cal"/><span><b>Booking:</b> a 30% advance confirms your date.</span></div></div>
  </div></section>`;
 }
 
@@ -1027,7 +1092,7 @@ function Process(){
   <span class="kicker">How it works</span><h2>From message to <em>memories</em></h2>
   <div class="steps">
    <svg class="line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="1000" y2="2" stroke="#2a251e" strokeWidth="2"/><line class="draw" x1="0" y1="2" x2="1000" y2="2" stroke="#d4af5f" strokeWidth="2" strokeDasharray="1000" strokeDashoffset="0"/></svg>
-   ${STEPS.map((s,i)=>html`<div class="step" key=${i}><i>${i+1}</i><b>${s[0]}</b><span>${s[1]}</span></div>`)}
+   ${STEPS.map((s,i)=>html`<div class="step" key=${i}><i><${LIco} n=${s[2]}/><em>${i+1}</em></i><b>${s[0]}</b><span>${s[1]}</span></div>`)}
   </div>
  </div></section>`;
 }
@@ -1036,7 +1101,7 @@ function Contact(){
  const ref=useRef();
  useLayoutEffect(()=>{if(!g||RM)return;const ctx=g.context(()=>{g.to('.ring',{rotation:90,scale:1.15,ease:'none',scrollTrigger:{trigger:ref.current,start:'top bottom',end:'bottom top',scrub:true}})},ref);return()=>ctx.revert()},[]);
  return html`<section class="band contact" id="contact" ref=${ref}><div class="cbg" aria-hidden="true"><img src="photos/import/5/5-DSC03959.jpg" alt="" loading="lazy"/></div><div class="ring"></div><div class="ring r2"></div><div class="wrap">
-  <div><span class="kicker">Contact</span><h2>Let's plan your <em>shoot.</em></h2><p class="lede" style=${{marginTop:'22px'}}>Send your date and venue on WhatsApp, and I'll reply with what's free. Rain on the day? We move to the next free date at no extra cost.</p>
+  <div><span class="kicker">Contact</span><h2>Let’s make something <em>beautiful.</em></h2><p class="lede" style=${{marginTop:'22px'}}>Send me your date and venue on WhatsApp and I’ll reply with what’s free. If it rains on the day, we move to the next free date at no extra cost.</p>
    <div class="cta"><a class="btn" href=${WA} target="_blank" rel="noopener"><span>Message on WhatsApp</span><span aria-hidden="true">→</span></a></div></div>
   <div class="ways">${WAYS.map(w=>w[2]?html`<a class="way" key=${w[0]} href=${w[2]} target="_blank" rel="noopener"><b><${Ico} n=${w[0]}/>${w[0]}</b><span>${w[1]}</span></a>`:html`<div class="way" key=${w[0]}><b>${w[0]}</b><span class=${/added|soon/.test(w[1])?'blank':''}>${w[1]}</span></div>`)}</div>
  </div></section>`;
@@ -1055,6 +1120,7 @@ function App(){
    const hd='.band h2,.ahead h3,.psub';
    g.set(hd,{opacity:0,yPercent:40,clipPath:'inset(-20% -6% 100% -6%)'});
    ST.batch(hd,{start:'top 90%',once:true,onEnter:b=>g.to(b,{opacity:1,yPercent:0,clipPath:'inset(-20% -6% -30% -6%)',duration:1.3,ease:'expo.out',stagger:.1,clearProps:'transform,opacity,clipPath'})});
+   ST.batch('.lico',{start:'top 92%',once:true,onEnter:b=>b.forEach((el,i)=>setTimeout(()=>el.classList.add('on'),i*140))});
    const st='.alb .stack';
    g.set(st,{opacity:0,y:70,scale:.92,rotate:(i)=>i%2?2.5:-2.5});
    ST.batch(st,{start:'top 92%',once:true,onEnter:b=>g.to(b,{opacity:1,y:0,scale:1,rotate:0,duration:1.4,ease:'expo.out',stagger:.09,clearProps:'transform,opacity'})});

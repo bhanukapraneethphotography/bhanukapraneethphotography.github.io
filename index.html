@@ -1148,5 +1148,19 @@ function App(){
 if(window.React&&window.ReactDOM&&window.htm)ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 }
 </script>
+<script>
+if(location.search.indexOf('dbg')>-1)setTimeout(function(){
+var W=document.documentElement.clientWidth,out=[],seen=new Set();
+document.body.style.overflowX='visible';document.documentElement.style.overflowX='visible';
+var all=document.querySelectorAll('body *');
+for(var i=0;i<all.length;i++){var e=all[i],r=e.getBoundingClientRect();if(!r.width)continue;
+ var cs=getComputedStyle(e);if(cs.position==='fixed'&&e.closest('.panel,.iris,.av'))continue;
+ if(r.right>W+1){var p=e.parentElement,skip=false;while(p){if(seen.has(p)){skip=true;break}p=p.parentElement}
+  if(!skip){seen.add(e);out.push((e.tagName+'.'+(e.className&&e.className.baseVal!==undefined?e.className.baseVal:e.className)).slice(0,60)+' R'+Math.round(r.right)+' L'+Math.round(r.left))}}}
+var sw=document.documentElement.scrollWidth;
+var d=document.createElement('pre');d.id='dbgout';d.style.cssText='position:fixed;left:0;top:0;z-index:999999;background:#fff;color:#000;font:11px monospace;max-width:100%;white-space:pre-wrap;padding:6px';
+d.textContent='W='+W+' scrollW='+sw+'\n'+out.join('\n');document.body.appendChild(d);
+},7000);
+</script>
 </body>
 </html>

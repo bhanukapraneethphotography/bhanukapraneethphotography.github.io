@@ -219,21 +219,28 @@ footer strong{color:var(--ink)}
 /* tiktok reel */
 .reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
-.vc{position:relative;flex:0 0 clamp(200px,22vw,250px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.vc:hover{transform:translateY(-6px)}
-.vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.7);transition:transform 1s}
-.vc:hover img{transform:scale(1.07)}
-.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,16,.2),transparent 35%,rgba(14,10,16,.92));pointer-events:none}
-.vc .tt{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700}
-.vc .pl2{position:absolute;left:50%;top:44%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);box-shadow:0 0 0 10px rgba(255,92,138,.18);color:#1a0610}
-.vc .pl2::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,179,122,.5);animation:ping2 2.2s infinite}
+.tk{position:relative;flex:0 0 clamp(200px,22vw,250px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tk:hover{transform:translateY(-6px)}
+.tk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.7);transition:transform 1s}
+.tk:hover img{transform:scale(1.07)}
+.tk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,16,.2),transparent 35%,rgba(14,10,16,.92));pointer-events:none}
+.tk .tt{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700}
+.tk .pl2{position:absolute;left:50%;top:44%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);box-shadow:0 0 0 10px rgba(255,92,138,.18);color:#1a0610}
+.tk .pl2::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,179,122,.5);animation:ping2 2.2s infinite}
 @keyframes ping2{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
-.vc .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff}
-.vc .cap b{display:block;font-size:17px;line-height:1.25}
-.vc .cap small{color:#f3d9e0;font-size:12px}
-.vc .x,.rv2 .x{display:none;position:absolute;right:10px;top:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:#ff5c8a;color:#fff;font-weight:800}
+.tk .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff}
+.tk .cap b{display:block;font-size:17px;line-height:1.25}
+.tk .cap small{color:#f3d9e0;font-size:12px}
+.tk .x,.rv2 .x{display:none;position:absolute;right:10px;top:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:#ff5c8a;color:#fff;font-weight:800}
 .rv2{position:relative}
-body.admin .vc .x,body.admin .rv2 .x{display:block}
+body.admin .tk .x,body.admin .rv2 .x{display:block}
+.tk .tkp{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:none;opacity:0;animation:tkin .6s .8s forwards}
+@keyframes tkin{to{opacity:1}}
+.tk.live .pl2{opacity:0;transform:scale(.6);transition:.4s 1s}
+.tk.live .pl2::before{animation:none}
+.vfp{position:relative;width:100%;aspect-ratio:9/16;max-height:72vh;border-radius:16px;overflow:hidden;background:#000;margin:0 auto}
+.vfp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+section[id]{scroll-margin-top:110px}
 .vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(8,5,10,.86);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s}
 .vm.open{opacity:1;pointer-events:auto}
 .vm .box{width:min(380px,100%);max-height:88vh;overflow:auto;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:14px;text-align:center}
@@ -327,7 +334,7 @@ body.admin .ap{display:block}
 </div></section>
 
 <section id="videos"><div class="wrap">
-  <div class="sh rv"><div><small>Latest on TikTok</small><h2>Fresh from the chair.</h2></div><p>The salon's 5 newest TikTok videos. Tap one to watch.</p></div>
+  <div class="sh rv"><div><small>Latest on TikTok</small><h2>Fresh from the chair.</h2></div><p>The salon's 5 newest TikTok videos. They play on their own, tap one for sound.</p></div>
   <div class="ap" id="apV"><b>Add a TikTok video (salon owner)</b>
     <input id="vLink" placeholder="Paste a TikTok video link (…/video/123…)">
     <input id="vCap" placeholder="Short title, e.g. Bridal trial look">
@@ -461,17 +468,18 @@ const IMGS=['img/bridal.jpg','img/blowdry.jpg','img/facial.jpg','img/makeup.jpg'
 const V0=[["7716977619752799508","December looks, Angoda branch","9 Dec 2026"],["7715461229782846741","Festive hair for December","4 Dec 2026"],["7714917061222255893","24K gold facial","2 Dec 2026"],["7714592328488373525","Gents youth facial + face polish","1 Dec 2026"],["7713274934356692244","Pelawatta & Angoda branches","28 Nov 2026"]];
 const VK='bhagya-demo-tiktok-v1';let VS=store.get(VK,V0);
 const TTI='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.2v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.8 5.8 0 1 0 5 5.8V9.2a7.4 7.4 0 0 0 4.4 1.4V7.4a4.3 4.3 0 0 1-3.4-1.6z"/></svg>';
-function renderV(){$('#reel').innerHTML=VS.slice(0,5).map(([id,c,d],i)=>`<div class="vc" data-id="${esc(id)}" role="button" tabindex="0" aria-label="Play ${esc(c)}"><img src="${IMGS[i%IMGS.length]}" alt=""><span class="tt">${TTI} TikTok</span><button class="x" data-i="${i}" aria-label="Remove">✕</button><span class="pl2"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="cap"><b>${esc(c)}</b><small>${esc(d)} · @salonbhagyaunisex</small></div></div>`).join('')}
+function renderV(){$('#reel').innerHTML=VS.slice(0,5).map(([id,c,d],i)=>`<div class="tk" data-id="${esc(id)}" role="button" tabindex="0" aria-label="Play ${esc(c)}"><img src="${IMGS[i%IMGS.length]}" alt=""><span class="tt">${TTI} TikTok</span><button class="x" data-i="${i}" aria-label="Remove">✕</button><span class="pl2"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="cap"><b>${esc(c)}</b><small>${esc(d)} · @salonbhagyaunisex</small></div></div>`).join('');window.__wv&&window.__wv()}
 renderV();
+const tio=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{const c=en.target,f=c.querySelector('.tkp');if(en.isIntersecting&&!f){c.insertAdjacentHTML('afterbegin',`<iframe class="tkp" src="${TP(c.dataset.id,'autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0')}" allow="autoplay; encrypted-media" tabindex="-1" title=""></iframe>`);c.classList.add('live')}else if(!en.isIntersecting&&f){f.remove();c.classList.remove('live')}}),{threshold:.55}):null;
+const watchV=()=>{if(tio){tio.disconnect();document.querySelectorAll('#reel .tk').forEach(c=>tio.observe(c))}};watchV();window.__wv=watchV;
+const TP=(id,o)=>'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?'+o;
 let vt;
-function openV(id){const url=TT+id;$('#vopen').href=url;$('#vmsg').textContent='Loading the video…';
- $('#vf').innerHTML=`<blockquote class="tiktok-embed" cite="${url}" data-video-id="${esc(id)}" style="max-width:605px;min-width:280px;margin:0"><section></section></blockquote>`;
- $('#vm').classList.add('open');const old=document.getElementById('ttjs');if(old)old.remove();
- const sc=document.createElement('script');sc.id='ttjs';sc.src='https://www.tiktok.com/embed.js';sc.async=true;document.body.appendChild(sc);
- clearTimeout(vt);vt=setTimeout(()=>{if(!$('#vf iframe'))$('#vmsg').textContent='If the video does not load here, open it on TikTok.'},3500)}
+function openV(id){const url=TT+id;$('#vopen').href=url;$('#vmsg').textContent='Tap the video if it does not start.';
+ $('#vf').innerHTML=`<div class="vfp"><iframe src="${TP(id,'autoplay=1&loop=1&music_info=1&description=1&rel=0')}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="TikTok video"></iframe></div>`;
+ $('#vm').classList.add('open')}
 function closeV(){$('#vm').classList.remove('open');setTimeout(()=>$('#vf').innerHTML='',300)}
-$('#reel').onclick=e=>{const x=e.target.closest('.x');if(x){e.stopPropagation();VS.splice(+x.dataset.i,1);store.set(VK,VS);renderV();return}const c=e.target.closest('.vc');if(c)openV(c.dataset.id)};
-$('#reel').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('.vc');if(c)openV(c.dataset.id)}};
+$('#reel').onclick=e=>{const x=e.target.closest('.x');if(x){e.stopPropagation();VS.splice(+x.dataset.i,1);store.set(VK,VS);renderV();return}const c=e.target.closest('.tk');if(c)openV(c.dataset.id)};
+$('#reel').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('.tk');if(c)openV(c.dataset.id)}};
 $('#vmc').onclick=closeV;$('#vm').onclick=e=>{if(e.target.id==='vm')closeV()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
 $('#vAdd').onclick=()=>{const m=$('#vLink').value.match(/video\/(\d{8,})/);if(!m)return alert('Use the full TikTok link with /video/ in it.');const c=$('#vCap').value.trim()||'New video';VS=VS.filter(v=>v[0]!==m[1]);VS.unshift([m[1],c,new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})]);VS=VS.slice(0,5);store.set(VK,VS);renderV();$('#vLink').value=$('#vCap').value=''};

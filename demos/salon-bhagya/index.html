@@ -101,6 +101,8 @@ section{padding:clamp(70px,9vw,120px) 0}
 .sv.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sv.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,8,.95) 0%,rgba(10,4,8,.78) 32%,rgba(10,4,8,.25) 68%,rgba(10,4,8,.1))}
 .sv.img h3,.sv.img p{text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.sv.img img{z-index:0}.sv.img::after{z-index:0}.sv.img>:not(img){z-index:2}
+.sv.img:nth-child(3) img,.sv.img:nth-child(6) img{transform:scaleX(-1) scale(1.35);object-position:65% 30%}
 .sv>*{position:relative;z-index:1}
 .sv .n{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;color:var(--a1);z-index:1}
 .sv h3{font-size:21px;margin-bottom:6px}

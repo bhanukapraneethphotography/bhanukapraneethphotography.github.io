@@ -405,6 +405,8 @@ body.admin .ap{display:block}
 <a class="btn fab" href="#book" data-t="bk2">Book now</a>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="rb" id="lbx" aria-label="Close">✕</button><div><img id="lbi" alt=""><p id="lbp"></p></div></div>
 
+<div class="vm" id="vm"><button class="cl" id="vmc" aria-label="Close">×</button><div class="box"><div id="vf"></div><p id="vmsg">Loading the video…</p><a class="btn" id="vopen" href="https://www.tiktok.com/@salonbhagyaunisex" target="_blank" rel="noopener">Watch on TikTok</a></div></div>
+<div class="abar">Owner mode · demo <button type="button" id="aReset">Reset demo</button><button type="button" id="aOut">Exit</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -466,7 +468,7 @@ function openV(id){const url=TT+id;$('#vopen').href=url;$('#vmsg').textContent='
  $('#vf').innerHTML=`<blockquote class="tiktok-embed" cite="${url}" data-video-id="${esc(id)}" style="max-width:605px;min-width:280px;margin:0"><section></section></blockquote>`;
  $('#vm').classList.add('open');const old=document.getElementById('ttjs');if(old)old.remove();
  const sc=document.createElement('script');sc.id='ttjs';sc.src='https://www.tiktok.com/embed.js';sc.async=true;document.body.appendChild(sc);
- clearTimeout(vt);vt=setTimeout(()=>{if(!$('#vf iframe'))$('#vmsg').textContent='The video plays right here once the site is online. For now, open it on TikTok.'},3500)}
+ clearTimeout(vt);vt=setTimeout(()=>{if(!$('#vf iframe'))$('#vmsg').textContent='If the video does not load here, open it on TikTok.'},3500)}
 function closeV(){$('#vm').classList.remove('open');setTimeout(()=>$('#vf').innerHTML='',300)}
 $('#reel').onclick=e=>{const x=e.target.closest('.x');if(x){e.stopPropagation();VS.splice(+x.dataset.i,1);store.set(VK,VS);renderV();return}const c=e.target.closest('.vc');if(c)openV(c.dataset.id)};
 $('#reel').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('.vc');if(c)openV(c.dataset.id)}};
@@ -508,7 +510,7 @@ const ro=new ResizeObserver(sz);ro.observe(cv);
 function draw(){cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.s;p.a+=.02;if(p.y<0)p.y=cv.height;cx.globalAlpha=.25+Math.abs(Math.sin(p.a))*.55;cx.fillStyle=p.r>1.6*devicePixelRatio?'#ffb37a':'#ff9fbc';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!calm)requestAnimationFrame(draw)}
 draw();
 
-const iris=$('#iris');
+const iris=$('#iris');setTimeout(()=>{if(iris.isConnected)iris.remove()},6000);
 if(window.gsap&&window.ScrollTrigger&&!calm){
   gsap.registerPlugin(ScrollTrigger);
   const nm=iris.querySelector('.nm');
@@ -533,7 +535,5 @@ if(window.gsap&&window.ScrollTrigger&&!calm){
 }else{iris.remove();document.querySelectorAll('.rv').forEach(x=>{x.style.opacity=1;x.style.transform='none'})}
 }
 </script>
-<div class="vm" id="vm"><button class="cl" id="vmc" aria-label="Close">×</button><div class="box"><div id="vf"></div><p id="vmsg">Loading the video…</p><a class="btn" id="vopen" href="https://www.tiktok.com/@salonbhagyaunisex" target="_blank" rel="noopener">Watch on TikTok</a></div></div>
-<div class="abar">Owner mode · demo <button type="button" id="aReset">Reset demo</button><button type="button" id="aOut">Exit</button></div>
 </body>
 </html>

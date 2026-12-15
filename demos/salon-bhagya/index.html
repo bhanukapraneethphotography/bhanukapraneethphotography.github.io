@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Bhagya demo</title>
+<meta name="claude:search" content="A demo website for a hair, beauty and bridal salon in Pelawatta, made as a sample by a web designer. Dark night ground with a rose to peach glow, tilted photo cards, an iris opening, a word ribbon with photo pills, a look book with filters and a lightbox, a plan-your-look builder, a booking form with time slots, and a light mode. Also called a salon landing page or beauty parlour site.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0a10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0a10;--bg2:#17111a;--card:#1d1520;--ink:#fff7f5;--mut:#bfaeb6;--line:rgba(255,235,240,.12);--a1:#ff5c8a;--a2:#ffb37a;--grad:linear-gradient(100deg,var(--a1),var(--a2));--glow:rgba(255,92,138,.22);color-scheme:dark}
+[data-mode=light]{--bg:#fff8f5;--bg2:#fdeee9;--card:#fff;--ink:#22141c;--mut:#7a6670;--line:rgba(60,20,40,.12);--glow:rgba(255,92,138,.14);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.04;letter-spacing:-.02em}
+.it{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.ribbon{display:flex;justify-content:center;align-items:center;background:#000;color:#fff;font-size:13px;padding:8px 44px;position:relative;text-align:center;white-space:nowrap}
+.ribbon>span{overflow:hidden;text-overflow:ellipsis}
+.ribbon .sm{display:none}
+@media(max-width:600px){.ribbon .lg{display:none}.ribbon .sm{display:inline}}
+.ribbon b{color:var(--a1)}
+.ribbon button{position:absolute;right:8px;background:none;border:0;color:#fff;font-size:18px;width:32px;height:32px}
+.mq{position:relative;overflow:hidden;padding:18px 0 16px;background:radial-gradient(50% 140% at 50% 50%,var(--glow),transparent 70%),var(--bg);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq:before,.mq:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,120,140,.55),transparent)}
+.mq:before{top:0}.mq:after{bottom:0}
+.mq .row{display:flex;width:max-content;align-items:center;will-change:transform}
+.mq .r1{animation:mq 52s linear infinite;animation-delay:-14s}
+.mq .r2{animation:mq 70s linear infinite reverse;animation-delay:-20s;margin-top:10px}
+.mq:hover .row{animation-play-state:paused}
+.mq .r1>*{flex:none;font-size:clamp(26px,3.4vw,44px)}
+.mq .w{font-weight:700;line-height:1.15;padding:0 .4em;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.mq .w.i{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;letter-spacing:0;background:linear-gradient(100deg,#ff5c8a 0%,#ffb37a 35%,#fff0e6 50%,#ffb37a 65%,#ff5c8a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.mq .sp{width:.34em;height:.34em;background:linear-gradient(135deg,#fff0e6,#ff7aa0);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spin 9s linear infinite;filter:drop-shadow(0 0 6px rgba(255,140,160,.8))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mq .pl{width:1.7em;height:.86em;border-radius:99px;overflow:hidden;margin:0 .18em;box-shadow:0 0 0 1px rgba(255,120,150,.6),0 10px 26px -10px var(--glow)}
+.mq .pl img{width:100%;height:100%;object-fit:cover}
+.mq .r2 span{font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mq .r2 span:after{content:"";width:6px;height:6px;background:var(--a1);transform:rotate(45deg)}
+.iris{position:fixed;inset:0;z-index:100;background:#0a0609;--r:0vmax;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));display:grid;place-items:center;pointer-events:none}
+.iris .ring{position:absolute;left:50%;top:50%;width:calc(var(--r) * 2);height:calc(var(--r) * 2);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1px #ff7aa0,0 0 40px 4px rgba(255,92,138,.35)}
+.iris .nm{text-align:center;line-height:1}
+.iris .nm b{display:block;font:italic 500 clamp(56px,12vw,120px) "Bodoni Moda",serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em}
+.iris .nm small{display:block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.4em;color:#e8c9d2}
+@keyframes mq{to{transform:translateX(-50%)}}
+nav{position:sticky;top:10px;z-index:30;margin-top:14px}
+nav .bar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border-radius:99px;background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line)}
+.logo{text-decoration:none;line-height:1;margin-right:auto}
+.logo b{font:italic 500 28px "Bodoni Moda",serif}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.06em}
+nav .links{display:flex;gap:24px;margin-right:12px}
+nav .links a{text-decoration:none;font-size:15px;color:var(--mut);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.rb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
+.lang{display:flex;align-items:center;height:44px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);padding:4px;font-size:13px;font-weight:700}
+.lang span{padding:6px 10px;border-radius:99px}
+.lang .on{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--grad);color:#1a0610;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px var(--glow);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--glow)}
+.btn.dark{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none}
+#sparks{position:absolute;inset:0;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--mut);text-decoration:none}
+.pill b{background:var(--grad);color:#1a0610;padding:3px 10px;border-radius:99px;font-size:13px}
+.hero h1{font-size:clamp(52px,8.2vw,112px);margin:24px 0 0}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:inline-block}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mut);max-width:31em;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.nums div{padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.nums b{display:block;font-size:22px;color:var(--ink);font-weight:800}
+.stack{position:relative;aspect-ratio:1/1.05;width:100%;max-width:560px;justify-self:end}
+.ph{position:absolute;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45);background:var(--card)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.p1{right:0;top:0;width:66%;height:74%;transform:rotate(4deg)}
+.p2{left:0;bottom:0;width:58%;height:58%;transform:rotate(-6deg)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:14px;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.chip i{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;font-style:normal}
+.c1{left:6%;top:14%}.c2{right:-2%;bottom:12%}
+section{padding:clamp(70px,9vw,120px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
+.sh small{display:block;font-weight:700;font-size:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.sh h2{font-size:clamp(34px,4.6vw,58px);max-width:14em}
+.sh p{color:var(--mut);max-width:28em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sv{position:relative;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column;justify-content:end;overflow:hidden;transition:transform .3s,border-color .3s}
+.sv:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 50%,transparent)}
+.sv.img{color:#fff}
+.sv.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,8,.9),rgba(10,4,8,.1) 70%)}
+.sv>*{position:relative;z-index:1}
+.sv .n{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;color:var(--a1);z-index:1}
+.sv h3{font-size:21px;margin-bottom:6px}
+.sv p{margin:0;font-size:14.5px;color:var(--mut)}
+.sv.img p{color:#e9d9df}
+.sv.wide{grid-column:span 2}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button,.opt{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:600;font-size:14.5px;transition:all .25s}
+.filters button.on,.opt.on{background:var(--grad);border-color:transparent;color:#1a0610}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gi{position:relative;aspect-ratio:4/3.2;border-radius:22px;overflow:hidden;border:0;padding:0;background:var(--card);color:#fff;text-align:left}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gi:hover img{transform:scale(1.06)}
+.gi span{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(to top,rgba(10,4,8,.88),transparent);display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.gi em{font-style:normal;color:var(--a2);font-size:13px;white-space:nowrap}
+.gi.hide{display:none}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(6,2,5,.92);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:82vh;border-radius:18px}
+.lb p{color:#fff;text-align:center;font-weight:700;margin:14px 0 0}
+.lb button{position:absolute;top:16px;right:16px;color:#fff}
+.bridal{position:relative;min-height:clamp(520px,82vh,760px);display:flex;align-items:end;overflow:hidden;background:#140a10;color:#fff}
+.bridal>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:60% 40%}
+.bridal::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,6,10,.95) 10%,rgba(14,6,10,.3) 60%,rgba(14,6,10,.05))}
+.bridal .wrap{position:relative;z-index:1;width:100%}
+.bridal h2{font-size:clamp(40px,6.4vw,86px);max-width:11em}
+.bridal p{max-width:34em;color:#f1dde3;margin:18px 0 28px}
+.plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px}
+.box{padding:clamp(20px,3vw,32px);border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.box h4{margin:0 0 12px;font-size:15px}
+.box h4:not(:first-child){margin-top:24px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.sum ul{list-style:none;padding:0;margin:10px 0 20px;display:grid;gap:8px}
+.sum li::before{content:"✓ ";color:var(--a1);font-weight:800}
+.sum .muted{color:var(--mut);font-size:14px}
+.out{display:none;margin-top:14px;padding:16px;border-radius:16px;background:var(--bg2);border:1px dashed var(--line);font-size:14.5px;white-space:pre-line}
+.out.on{display:block}
+.out b{color:var(--a1)}
+.rate{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+.big{font-size:clamp(72px,10vw,128px);font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{font-size:24px;color:var(--a2);letter-spacing:3px}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.themes span{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.themes b{color:var(--a1);margin-left:6px}
+.bars{display:grid;gap:7px;margin-bottom:24px}
+.bars div{display:grid;grid-template-columns:14px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.bars i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--grad);border-radius:9px}
+.revs{display:grid;gap:12px;align-content:start}
+.rl{display:grid;gap:12px}
+.rv2{padding:20px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.rv2 header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad);color:#1a0610;font-weight:800}
+.rv2 b{display:block}
+.rv2 small{color:var(--mut);font-size:13px}
+.rv2 .stars{font-size:15px;letter-spacing:2px;margin-left:auto}
+.rv2 p{margin:0;color:var(--ink);opacity:.9}
+.rv2 .g{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--mut)}
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,50px)}
+.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;color:var(--mut)}
+.facts li{display:flex;gap:12px;align-items:center}
+.facts i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-style:normal;color:var(--a1)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--mut)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:10px 14px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--a1)}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.slots .opt{padding:0 6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.st{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);color:#1a0610;font-weight:800;margin-bottom:18px}
+.st h3{font-size:19px;margin-bottom:6px}
+.st p{margin:0;color:var(--mut);font-size:14.5px}
+.band{border-radius:30px;padding:clamp(34px,6vw,70px);background:var(--grad);color:#1a0610;text-align:center}
+.band h2{font-size:clamp(34px,5vw,60px)}
+.band p{max-width:30em;margin:14px auto 26px;font-weight:500}
+.band .btn{background:#1a0610;color:#fff;box-shadow:none}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cards{display:grid;gap:12px}
+.vc{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.vc i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#1a0610;font-style:normal;font-weight:800}
+.vc small{display:block;color:var(--mut);font-size:13px}
+.vc b{font-size:17px}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.soc a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);text-decoration:none;font-size:14px;color:var(--mut);transition:border-color .3s,transform .3s}
+.soc a:hover{border-color:var(--a1);transform:translateY(-2px)}
+.soc svg{color:var(--a1)}
+.soc b{color:var(--ink)}
+.vc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vc2 .vc b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.vc2{grid-template-columns:minmax(0,1fr)}}
+.open{color:#5be39a}.closed{color:#ff7b7b}
+.map{position:relative;display:block;border-radius:26px;overflow:hidden;min-height:340px;border:1px solid var(--line);background:#1a1418;text-decoration:none;color:#fff}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:invert(.92) hue-rotate(185deg) saturate(.7) brightness(.95) contrast(.9);transition:transform 1.2s}
+[data-mode=light] .map img{filter:saturate(.8)}
+.map:hover img{transform:scale(1.04)}
+.map::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 53% 50%,transparent 40%,rgba(14,10,16,.55));pointer-events:none}
+[data-mode=light] .map::after{background:none}
+.pin{position:absolute;z-index:2;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px rgba(255,255,255,.9),0 6px 20px rgba(0,0,0,.5)}
+.pin i{position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--a1);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.mtag{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 22px));padding:8px 14px;border-radius:14px;background:rgba(14,10,16,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);white-space:nowrap;text-align:center;line-height:1.25}
+.mtag small{display:block;color:#e8c9d2;font-size:12px}
+.mbtn{position:absolute;z-index:2;left:16px;bottom:16px;padding:10px 18px;border-radius:99px;background:var(--grad);color:#1a0610;font-weight:700;font-size:14px}
+.osm{position:absolute;z-index:2;right:10px;bottom:8px;font-size:10.5px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}
+footer{padding:40px 0 100px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+footer strong{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40}
+.rv{opacity:0;transform:translateY(30px)}
+@media(max-width:980px){nav .links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.plan,.rate,.book,.visit{grid-template-columns:minmax(0,1fr)}.stack{justify-self:center;max-width:460px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.gal,.steps{grid-template-columns:minmax(0,1fr)}.sv.wide{grid-column:auto}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.fr{grid-template-columns:minmax(0,1fr)}.logo small{display:none}nav .bar{padding-left:16px;gap:6px}.lang span{padding:6px 7px}.c2{right:2%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* tiktok reel */
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.vc{position:relative;flex:0 0 clamp(200px,22vw,250px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:1px solid var(--line);background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.vc:hover{transform:translateY(-6px)}
+.vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.7);transition:transform 1s}
+.vc:hover img{transform:scale(1.07)}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,16,.2),transparent 35%,rgba(14,10,16,.92));pointer-events:none}
+.vc .tt{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700}
+.vc .pl2{position:absolute;left:50%;top:44%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:var(--grad);box-shadow:0 0 0 10px rgba(255,92,138,.18);color:#1a0610}
+.vc .pl2::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,179,122,.5);animation:ping2 2.2s infinite}
+@keyframes ping2{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.vc .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;color:#fff}
+.vc .cap b{display:block;font-size:17px;line-height:1.25}
+.vc .cap small{color:#f3d9e0;font-size:12px}
+.vc .x,.rv2 .x{display:none;position:absolute;right:10px;top:10px;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:#ff5c8a;color:#fff;font-weight:800}
+.rv2{position:relative}
+body.admin .vc .x,body.admin .rv2 .x{display:block}
+.vm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(8,5,10,.86);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s}
+.vm.open{opacity:1;pointer-events:auto}
+.vm .box{width:min(380px,100%);max-height:88vh;overflow:auto;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:14px;text-align:center}
+.vm .box p{color:var(--mut);font-size:14px;margin:10px 4px}
+.vm .cl{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+/* owner mode */
+.lock{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}
+body.admin .lock{background:var(--grad);color:#1a0610;border-color:transparent}
+.abar{display:none;position:fixed;left:50%;bottom:22px;z-index:70;transform:translateX(-50%);align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:99px;background:var(--grad);color:#1a0610;font-weight:700;font-size:14px;box-shadow:0 14px 40px rgba(255,92,138,.4);white-space:nowrap}
+body.admin .abar{display:flex}
+.abar button{border:0;border-radius:99px;padding:8px 14px;background:#1a0610;color:#fff;font-weight:700}
+.ap{display:none;margin:0 0 22px;padding:20px;border-radius:22px;background:var(--card);border:1.5px dashed var(--a1)}
+body.admin .ap{display:block}
+.ap b{display:block;margin-bottom:8px}
+.ap input,.ap select,.ap textarea{width:100%;padding:12px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.ap .r2{display:grid;grid-template-columns:1fr 120px;gap:8px}
+.ap small{display:block;color:var(--mut);margin-top:8px;font-size:13px}
+.gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gmap .mbtn{z-index:3;text-decoration:none}
+.gmap::after{display:none}
+</style>
+</head>
+<body>
+<div class="iris" id="iris" aria-hidden="true"><i class="ring"></i><div class="nm"><b>Bhagya</b><small>SALON · PELAWATTA</small></div></div>
+<div class="ribbon" id="rib"><span><b>DEMO</b> · <span class="lg">Website designed by Bhanuka Praneeth for Salon Bhagya · not the official site</span><span class="sm">By Bhanuka Praneeth · not the official site</span></span><button aria-label="Close" onclick="this.parentNode.remove()">×</button></div>
+<div class="mq" aria-hidden="true"><div id="mqs"><div class="row r1" id="mq1"></div></div><div class="row r2" id="mq2"></div></div>
+
+<nav class="wrap"><div class="bar">
+  <a class="logo" href="#top"><b>Bhagya</b><small>SALON · PELAWATTA</small></a>
+  <div class="links"><a href="#services" data-t="n1">Services</a><a href="#looks" data-t="n2">Looks</a><a href="#videos">Videos</a><a href="#plan" data-t="n3">Plan</a><a href="#book" data-t="n4">Book</a><a href="#visit" data-t="n5">Visit</a></div>
+  <button class="lock" id="lockb" aria-label="Owner login" title="Owner login"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+  <button class="rb" id="mode" aria-label="Switch light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="btn" href="#book" style="min-height:44px;padding:0 18px" data-t="bk">Book</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="sparks"></canvas>
+  <div class="wrap">
+    <div>
+      <a class="pill" href="#reviews"><b>4.9★</b><span data-t="pill">2,057 Google reviews</span></a>
+      <h1><span class="ln"><span data-t="h1a">Your hair.</span></span><span class="ln"><span class="it" data-t="h1b">Your glow.</span></span></h1>
+      <p class="lead" data-t="lead">Hair colour, cuts, keratin, body polishing, pedicures and bridal dressing, next to KFC in Pelawatta. Open every day.</p>
+      <div class="cta"><a class="btn" href="#book" data-t="c1">Book a visit</a><a class="btn dark" href="tel:+94777613750">077 761 3750</a></div>
+      <div class="soc"><a href="https://www.facebook.com/BhagyaSalon/" aria-label="Salon Bhagya on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg><span><b>226K+</b> on Facebook</span></a><a href="https://www.tiktok.com/@salonbhagyaunisex" aria-label="Salon Bhagya on TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v2.6c-1.3.1-2.5-.3-3.9-1.1v5.1c0 6.5-7.1 8.5-10 3.8-1.9-3-.7-8.3 5.4-8.5v2.7c-.5.1-1 .2-1.4.4-1.4.5-2.2 1.4-2 3 .4 3 5.9 3.9 5.4-1.9V3h2.6z"/></svg><span><b>51K+</b> on TikTok</span></a></div>
+      <div class="nums"><div><b>7 days</b><span>open every week</span></div><div><b>9 – 7</b><span>daily hours</span></div><div><b>Bridal</b><span>trial visit first</span></div></div>
+    </div>
+    <div class="stack" id="stk">
+      <div class="ph p1"><img src="img/blowdry.jpg" alt="Stylist blow-drying a client's hair"></div>
+      <div class="ph p2"><img src="img/makeup.jpg" alt="Makeup brushes and lipstick"></div>
+      <div class="chip c1"><i>✦</i><span data-t="ch1">Bridal dressing</span></div>
+      <div class="chip c2"><i>◐</i><span data-t="ch2">Hair colour</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k1">What we do</small><h2 data-t="t1">Everything for your hair, skin and big day.</h2></div><p data-t="p1">Tell us what you want on WhatsApp and we'll suggest the best option and price.</p></div>
+  <div class="grid" id="svs"></div>
+</div></section>
+
+<section id="looks" style="background:var(--bg2)"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k2">Look book</small><h2 data-t="t2">Fresh from the chair.</h2></div><p data-t="p2">Tap a photo to see it big. Ask on WhatsApp for today's price.</p></div>
+  <div class="filters rv" id="flt"></div>
+  <div class="gal" id="gal"></div>
+  <p style="color:var(--mut);font-size:13px;margin-top:16px" data-t="stock">Demo photos are free stock images. The salon uploads its own work.</p>
+</div></section>
+
+<section class="bridal" id="bridal">
+  <img src="img/bridal.jpg" alt="Stylist pinning a bride's hair" id="bimg">
+  <div class="wrap rv">
+    <h2><span data-t="b1">Your wedding morning,</span> <span class="it" data-t="b2">calm and unhurried.</span></h2>
+    <p data-t="b3">Bridal dressing, hair and makeup for the bride and her party, with a trial visit first so nothing is left to guess.</p>
+    <a class="btn" href="#plan" data-wed data-t="b4">Plan my bridal look</a>
+  </div>
+</section>
+
+<section id="plan"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k3">Free price check</small><h2 data-t="t3">Plan your look in 30 seconds.</h2></div><p data-t="p3">Pick the occasion and what you want. The salon replies with a clear price on WhatsApp.</p></div>
+  <div class="plan rv">
+    <div class="box">
+      <h4 data-t="q1">1 · Occasion</h4><div class="opts" id="occ"></div>
+      <h4 data-t="q2">2 · What would you like?</h4><div class="opts" id="want"></div>
+      <h4 data-t="q3">3 · Hair length</h4><div class="opts" id="len"></div>
+    </div>
+    <div class="box sum">
+      <h4 data-t="q4">Your request</h4><ul id="sumL"></ul><p class="muted" id="sumN"></p>
+      <button class="btn" id="qBtn" style="width:100%" data-t="q5">Get my price on WhatsApp</button>
+      <div class="out" id="qOut" role="status"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <div class="sh rv"><div><small>Latest on TikTok</small><h2>Fresh from the chair.</h2></div><p>The salon's 5 newest TikTok videos. Tap one to watch.</p></div>
+  <div class="ap" id="apV"><b>Add a TikTok video (salon owner)</b>
+    <input id="vLink" placeholder="Paste a TikTok video link (…/video/123…)">
+    <input id="vCap" placeholder="Short title, e.g. Bridal trial look">
+    <button class="btn" type="button" id="vAdd" style="margin-top:8px">Add to the top</button>
+    <small>Only the newest 5 show. Once the site is online, the newest videos come in by themselves every morning.</small></div>
+  <div class="reel rv" id="reel"></div>
+  <a class="btn dark" href="https://www.tiktok.com/@salonbhagyaunisex" target="_blank" rel="noopener" style="margin-top:6px">See all on TikTok · @salonbhagyaunisex</a>
+</div></section>
+
+<section id="reviews" style="background:var(--bg2)"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k4">Google reviews</small><h2 data-t="t4">What clients say.</h2></div><p data-t="p4">From the salon's Google Maps page, December 2026.</p></div>
+  <div class="rate rv">
+    <div class="box"><div class="big" id="bigN">4.9</div><div class="stars">★★★★★</div><p style="color:var(--mut);margin:8px 0 18px" data-t="r1">Based on 2,057 Google reviews</p><div class="bars" id="bars"></div><a class="btn dark" href="https://maps.app.goo.gl/34uicbmfNSBBxpfY7" data-t="r2">See reviews on Google</a></div>
+    <div class="revs"><div class="ap" id="apR"><b>Add a Google review (salon owner)</b>
+    <div class="r2"><input id="rName" placeholder="Name, e.g. Dilini P."><select id="rStars"><option value="5">5★</option><option value="4">4★</option></select></div>
+    <textarea id="rText" rows="3" placeholder="What they wrote on Google"></textarea>
+    <button class="btn" type="button" id="rAdd" style="margin-top:8px">Add to the top</button>
+    <small>Only the newest 5 show. Once the site is online, new 4★ and 5★ Google reviews come in by themselves every morning.</small></div><div class="themes" id="thm"></div><div id="revs" class="rl"></div><p style="color:var(--mut);font-size:13px;margin:4px 0 0">The 5 newest Google reviews, read on 15 December 2026. Shortened where marked with "…".</p></div>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap book">
+  <div class="rv">
+    <div class="sh" style="margin-bottom:0"><div><small data-t="k5">Book online</small><h2 data-t="t5">Reserve your time.</h2></div></div>
+    <p style="color:var(--mut)" data-t="p5">Pick a service, a day and a time. The salon confirms on WhatsApp.</p>
+    <ul class="facts">
+      <li><i>◷</i><span data-t="f1">Open every day, 9 AM to 7 PM</span></li>
+      <li><i>⌖</i><span data-t="f2">417 Battaramulla–Pannipitiya Rd, next to KFC</span></li>
+      <li><i>✓</i><span data-t="f3">Appointments recommended</span></li>
+      <li><i>☕</i><span data-t="f4">Drinks while you wait, kids welcome</span></li>
+    </ul>
+  </div>
+  <form class="box rv" id="bf" novalidate>
+    <h4 data-t="w1">Service</h4><div class="opts" id="bsv"></div>
+    <div class="fr"><label><span data-t="w2">Your name</span><input id="nm" autocomplete="name" placeholder="Nadeesha Perera"></label><label><span data-t="w3">Phone / WhatsApp</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX"></label></div>
+    <div class="fr"><label><span data-t="w4">Date</span><input id="dt" type="date"></label><label><span data-t="w5">Note (optional)</span><input id="nt" placeholder="Colour, length or anything else"></label></div>
+    <h4 style="margin-top:18px" data-t="w6">Time</h4><div class="slots" id="slots"></div>
+    <button class="btn" type="submit" style="width:100%;margin-top:18px" data-t="w7">Book via WhatsApp</button>
+    <div class="out" id="bOut" role="status"></div>
+  </form>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k6">How it works</small><h2 data-t="t6">Four easy steps.</h2></div></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="band rv">
+  <h2 data-t="t7">Ready for something new?</h2>
+  <p data-t="p7">Send a photo of the look you love. The salon usually replies the same day.</p>
+  <a class="btn" href="#book" data-t="c1">Book a visit</a>
+</div></div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><small data-t="k7">Visit us</small><h2 data-t="t8">Come see us in Pelawatta.</h2></div></div>
+  <div class="visit rv">
+    <div class="cards">
+      <div class="vc2"><a class="vc" href="https://www.facebook.com/BhagyaSalon/"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></i><span><small>Facebook</small><b>Salon Bhagya Unisex</b></span></a><a class="vc" href="https://www.tiktok.com/@salonbhagyaunisex"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v2.6c-1.3.1-2.5-.3-3.9-1.1v5.1c0 6.5-7.1 8.5-10 3.8-1.9-3-.7-8.3 5.4-8.5v2.7c-.5.1-1 .2-1.4.4-1.4.5-2.2 1.4-2 3 .4 3 5.9 3.9 5.4-1.9V3h2.6z"/></svg></i><span><small>TikTok</small><b>@salonbhagyaunisex</b></span></a></div>
+      <a class="vc" href="tel:+94777613750"><i>☏</i><span><small data-t="v1">Call or WhatsApp</small><b>077 761 3750</b></span></a>
+      <a class="vc" href="https://maps.app.goo.gl/34uicbmfNSBBxpfY7"><i>⌖</i><span><small data-t="v2">Get directions</small><b data-t="v3">417 Battaramulla–Pannipitiya Rd, Pelawatta</b></span></a>
+      <div class="vc"><i>◷</i><span><small data-t="v4">Open every day</small><b>9:00 AM – 7:00 PM <span id="now"></span></b></span></div>
+    </div>
+    <div class="map gmap">
+      <iframe title="Salon Bhagya on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Salon%20Bhagya%20Pelawatta%406.8890736,79.9301032&amp;z=17&amp;output=embed"></iframe>
+      <a class="mbtn" href="https://maps.app.goo.gl/34uicbmfNSBBxpfY7" target="_blank" rel="noopener">Open in Google Maps →</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><strong data-t="ft1">Demo website by Bhanuka Praneeth.</strong> <span data-t="ft2">A sample to show Salon Bhagya, not its official site.</span></div>
+  <div data-t="ft3">Photos: Unsplash free stock. Rating and hours: Google Maps, Dec 2026.</div>
+</div></footer>
+
+<a class="btn fab" href="#book" data-t="bk2">Book now</a>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="rb" id="lbx" aria-label="Close">✕</button><div><img id="lbi" alt=""><p id="lbp"></p></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lang='en';
+$('#mode').onclick=()=>{const r=document.documentElement,m=r.dataset.mode=='dark'?'light':'dark';r.dataset.mode=m;try{localStorage.setItem('bhMode',m)}catch(e){}};
+try{const m=localStorage.getItem('bhMode');if(m)document.documentElement.dataset.mode=m}catch(e){}
+
+const MW=["Hair colour","Bridal","Keratin","Glow facials","Pedicures","Party makeup"],PI=["blowdry","bridal","facial","nails","makeup","interior"];
+const half=MW.map((w,k)=>`<span class="w${k%2?' i':''}">${w}</span>${k%2?`<span class="pl"><img src="img/${PI[k]}.jpg" alt=""></span>`:'<i class="sp"></i>'}`).join('');
+$('#mq1').innerHTML=half+half;
+const T2=["Salon Bhagya · Pelawatta","Open every day","4.9★ on Google","Bridal trials","Next to KFC"].map(t=>`<span>${t}</span>`).join('');
+$('#mq2').innerHTML=T2+T2;
+
+const SV=[["Hair colour","Global colour, highlights and balayage","img/blowdry.jpg","wide"],["Ladies' cuts","Shaped to your face and hair"],["Keratin & smoothing","Soft, frizz-free hair for weeks"],["Bridal dressing","Hair, makeup and saree or gown","img/bridal.jpg","wide"],["Facials","Cleansing and glow facials","img/facial.jpg"],["Body polishing","A full-body scrub for smooth skin"],["Hands & feet","Pedicure, manicure and gel nails","img/nails.jpg","wide"],["Party makeup","For evenings and events"]];
+$('#svs').innerHTML=SV.map(([h,p,im,w],i)=>`<div class="sv rv ${im?'img':''} ${w||''}">${im?`<img src="${im}" alt="" loading="lazy">`:''}<span class="n">${String(i+1).padStart(2,'0')}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const G=[["Colour & blow-dry","Hair","img/blowdry.jpg"],["Bridal updo","Bridal","img/bridal.jpg"],["Glow facial","Beauty","img/facial.jpg"],["Gel manicure","Nails","img/nails.jpg"],["Makeup for events","Beauty","img/makeup.jpg"],["Our salon","Hair","img/interior.jpg"]];
+const cats=["All",...new Set(G.map(g=>g[1]))];
+$('#flt').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c} ${c=='All'?G.length:G.filter(g=>g[1]==c).length}</button>`).join('');
+$('#gal').innerHTML=G.map(([t,c,im],i)=>`<button class="gi rv" data-c="${c}" data-i="${i}"><img src="${im}" alt="${t}" loading="lazy"><span>${t}<em>Ask price →</em></span></button>`).join('');
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#flt').children].forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.gi').forEach(g=>{g.classList.toggle('hide',b.dataset.c!='All'&&g.dataset.c!=b.dataset.c);g.style.opacity=1;g.style.transform='none'})};
+const lb=$('#lb');
+$('#gal').onclick=e=>{const b=e.target.closest('.gi');if(!b)return;const g=G[b.dataset.i];$('#lbi').src=g[2];$('#lbi').alt=g[0];$('#lbp').textContent=g[0];lb.classList.add('on');$('#lbx').focus()};
+const closeLb=()=>lb.classList.remove('on');$('#lbx').onclick=closeLb;lb.onclick=e=>{if(e.target==lb)closeLb()};addEventListener('keydown',e=>{if(e.key=='Escape')closeLb()});
+
+const S={occ:'Everyday',want:new Set(),len:'Medium'};
+const OCC=["Everyday","Party","Wedding","Homecoming"],WANT=["Haircut","Hair colour","Keratin","Bridal dressing","Makeup","Facial","Body polishing","Pedicure & nails"],LEN=["Short","Medium","Long"];
+const chips=(el,arr,key,multi)=>{el.innerHTML=arr.map(x=>`<button type="button" class="opt" data-v="${x}">${x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(multi){S[key].has(v)?S[key].delete(v):S[key].add(v)}else S[key]=v;paint()}};
+chips($('#occ'),OCC,'occ');chips($('#want'),WANT,'want',1);chips($('#len'),LEN,'len');
+function paint(){document.querySelectorAll('#occ .opt').forEach(b=>b.classList.toggle('on',b.dataset.v==S.occ));document.querySelectorAll('#want .opt').forEach(b=>b.classList.toggle('on',S.want.has(b.dataset.v)));document.querySelectorAll('#len .opt').forEach(b=>b.classList.toggle('on',b.dataset.v==S.len));renderSum()}
+function renderSum(){const L=[S.occ,...S.want,'Hair: '+S.len];$('#sumL').innerHTML=L.map(x=>`<li>${x}</li>`).join('');$('#sumN').textContent=S.want.size?'':(lang=='si'?'අඩුම තරමේ එක දෙයක් තෝරන්න.':'Pick at least one thing.')}
+document.querySelector('[data-wed]').addEventListener('click',()=>{S.occ='Wedding';S.want.add('Bridal dressing');paint()});
+paint();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const demoMsg=m=>`<b>${lang=='si'?'මේ demo එකක්, කිසිම දෙයක් යැව්වේ නෑ.':'This is a demo, so nothing was sent.'}</b>\n${lang=='si'?'ඇත්ත site එකේ මේ message එක Salon එකේ WhatsApp එකට open වෙනවා:':'On the real site this message opens in WhatsApp to the salon:'}\n\n${esc(m)}`;
+$('#qBtn').onclick=()=>{const o=$('#qOut');o.classList.add('on');if(!S.want.size){o.innerHTML=`<b>${lang=='si'?'අඩුම තරමේ එක දෙයක් තෝරන්න.':'Pick at least one thing first.'}</b>`;return}o.innerHTML=demoMsg(`Hi Salon Bhagya, I'd like a price for: ${[...S.want].join(', ')}.\nOccasion: ${S.occ}\nHair length: ${S.len}`)};
+
+$('#thm').innerHTML=[["Keratin treatment",177],["Skin polishing",77],["Seasonal facial",53]].map(([t,n])=>`<span>${t}<b>${n}</b></span>`).join('');
+$('#bars').innerHTML=[[5,1998],[4,40],[3,4],[2,1],[1,14]].map(([k,n])=>`<div><span>${k}</span><i style="--w:${(n/2057*100).toFixed(1)}%"></i><span>${n.toLocaleString('en')}</span></div>`).join('');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RV0=[["Salini D.",5,"5 days ago","I recently got my keratin treatment done by Lakshitha at Salon Bhagya, and I’m extremely happy with the results! He did an amazing job and was very professional throughout the process. I’m truly satisfied with the service. Highly recommended! Thank you ❤️"],["Nivedha C.",5,"a week ago","I had a keratin treatment and hair colouring done at Bhagya Hair Salon today, and I’m extremely happy with the results! Mr. Lakshita my hairstylist, did an amazing job …"],["Udumbara U.",5,"a week ago","Had a great experience with Dahami at Salon Bhagya, Pelawatta! She did my keratin treatment with so much care and attention. What I loved most was her friendly attitude and how comfortable she made me feel throughout the session. …"],["Naduni P.",5,"2 weeks ago","Had a wonderful experience at Salon Baghya, Pelawatte! The staff are very friendly and welcoming, the service quality is excellent, and the salon offers a safe, clean, and calm environment. …"],["Ruwani E.",5,"2 months ago","I got a keratin treatment done by Dilu & she was so careful and attentive throughout the process. My hair was extremely dry and damaged & I’m really happy with how soft, smooth & healthy it looks now. …"]];
+const RK='bhagya-demo-reviews-v1';let RV=store.get(RK,RV0);
+function renderRV(){$('#revs').innerHTML=RV.slice(0,5).map(([n,k,w,t],i)=>`<article class="rv2"><button class="x" data-i="${i}" aria-label="Remove">✕</button><header><span class="av">${esc(n[0])}</span><span><b>${esc(n)}</b><small>${esc(w)} · Google</small></span><span class="stars">${'★'.repeat(k)}</span></header><p>${esc(t)}</p></article>`).join('')}
+renderRV();
+$('#revs').onclick=e=>{const b=e.target.closest('.x');if(!b)return;RV.splice(+b.dataset.i,1);store.set(RK,RV);renderRV()};
+$('#rAdd').onclick=()=>{const n=$('#rName').value.trim(),t=$('#rText').value.trim();if(!n||!t)return alert('Add the name and what they wrote.');RV.unshift([n,+$('#rStars').value,'today',t]);RV=RV.slice(0,5);store.set(RK,RV);renderRV();$('#rName').value=$('#rText').value=''};
+/* tiktok */
+const TT='https://www.tiktok.com/@salonbhagyaunisex/video/';
+const IMGS=['img/bridal.jpg','img/blowdry.jpg','img/facial.jpg','img/makeup.jpg','img/interior.jpg','img/nails.jpg'];
+const V0=[["7716977619752799508","December looks, Angoda branch","9 Dec 2026"],["7715461229782846741","Festive hair for December","4 Dec 2026"],["7714917061222255893","24K gold facial","2 Dec 2026"],["7714592328488373525","Gents youth facial + face polish","1 Dec 2026"],["7713274934356692244","Pelawatta & Angoda branches","28 Nov 2026"]];
+const VK='bhagya-demo-tiktok-v1';let VS=store.get(VK,V0);
+const TTI='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.2v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.8 5.8 0 1 0 5 5.8V9.2a7.4 7.4 0 0 0 4.4 1.4V7.4a4.3 4.3 0 0 1-3.4-1.6z"/></svg>';
+function renderV(){$('#reel').innerHTML=VS.slice(0,5).map(([id,c,d],i)=>`<div class="vc" data-id="${esc(id)}" role="button" tabindex="0" aria-label="Play ${esc(c)}"><img src="${IMGS[i%IMGS.length]}" alt=""><span class="tt">${TTI} TikTok</span><button class="x" data-i="${i}" aria-label="Remove">✕</button><span class="pl2"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="cap"><b>${esc(c)}</b><small>${esc(d)} · @salonbhagyaunisex</small></div></div>`).join('')}
+renderV();
+let vt;
+function openV(id){const url=TT+id;$('#vopen').href=url;$('#vmsg').textContent='Loading the video…';
+ $('#vf').innerHTML=`<blockquote class="tiktok-embed" cite="${url}" data-video-id="${esc(id)}" style="max-width:605px;min-width:280px;margin:0"><section></section></blockquote>`;
+ $('#vm').classList.add('open');const old=document.getElementById('ttjs');if(old)old.remove();
+ const sc=document.createElement('script');sc.id='ttjs';sc.src='https://www.tiktok.com/embed.js';sc.async=true;document.body.appendChild(sc);
+ clearTimeout(vt);vt=setTimeout(()=>{if(!$('#vf iframe'))$('#vmsg').textContent='The video plays right here once the site is online. For now, open it on TikTok.'},3500)}
+function closeV(){$('#vm').classList.remove('open');setTimeout(()=>$('#vf').innerHTML='',300)}
+$('#reel').onclick=e=>{const x=e.target.closest('.x');if(x){e.stopPropagation();VS.splice(+x.dataset.i,1);store.set(VK,VS);renderV();return}const c=e.target.closest('.vc');if(c)openV(c.dataset.id)};
+$('#reel').onkeydown=e=>{if(e.key==='Enter'){const c=e.target.closest('.vc');if(c)openV(c.dataset.id)}};
+$('#vmc').onclick=closeV;$('#vm').onclick=e=>{if(e.target.id==='vm')closeV()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+$('#vAdd').onclick=()=>{const m=$('#vLink').value.match(/video\/(\d{8,})/);if(!m)return alert('Use the full TikTok link with /video/ in it.');const c=$('#vCap').value.trim()||'New video';VS=VS.filter(v=>v[0]!==m[1]);VS.unshift([m[1],c,new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})]);VS=VS.slice(0,5);store.set(VK,VS);renderV();$('#vLink').value=$('#vCap').value=''};
+/* owner mode */
+$('#lockb').onclick=()=>{if(!document.body.classList.contains('admin')){const p=prompt('Owner password (demo: 1234)');if(p!=='1234')return;document.body.classList.add('admin');$('#videos').scrollIntoView({behavior:'smooth'})}else document.body.classList.remove('admin')};
+$('#aOut').onclick=()=>document.body.classList.remove('admin');
+/* daily feed: feed.json is written each morning by the update job once the site is online; without it the saved lists above stay */
+fetch('feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(!f)return;
+ if(Array.isArray(f.reviews)&&f.reviews.length){RV0.splice(0,RV0.length,...f.reviews);if(!store.get(RK,null)){RV=RV0.slice();renderRV()}}
+ if(Array.isArray(f.videos)&&f.videos.length){V0.splice(0,V0.length,...f.videos);if(!store.get(VK,null)){VS=V0.slice();renderV()}}
+ if(f.rating&&f.total){$('#bigN').textContent=f.rating.toFixed(1);document.querySelectorAll('[data-t=r1]').forEach(e=>e.textContent=`Based on ${f.total.toLocaleString('en')} Google reviews`)}
+}).catch(()=>{});
+$('#aReset').onclick=()=>{try{localStorage.removeItem(VK);localStorage.removeItem(RK)}catch(e){}VS=V0.slice();RV=RV0.slice();renderV();renderRV()};
+
+let bsv='Hair colour',slot=null;
+$('#bsv').innerHTML=["Hair colour","Haircut","Keratin","Bridal dressing","Facial","Body polishing","Pedicure & nails","Other"].map(x=>`<button type="button" class="opt ${x==bsv?'on':''}" data-v="${x}">${x}</button>`).join('');
+$('#bsv').onclick=e=>{const b=e.target.closest('button');if(!b)return;bsv=b.dataset.v;[...$('#bsv').children].forEach(x=>x.classList.toggle('on',x==b))};
+const dt=$('#dt'),iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`,tm=new Date();tm.setDate(tm.getDate()+1);dt.value=iso(tm);dt.min=iso(new Date());
+const SL=[];for(let h=9;h<19;h++)SL.push(h<12?`${h}:00 AM`:h==12?'12:00 PM':`${h-12}:00 PM`);
+$('#slots').innerHTML=SL.map(s=>`<button type="button" class="opt" data-v="${s}">${s}</button>`).join('');
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.v;[...$('#slots').children].forEach(x=>x.classList.toggle('on',x==b))};
+$('#bf').onsubmit=e=>{e.preventDefault();const o=$('#bOut'),nm=$('#nm').value.trim(),ph=$('#ph').value.trim();o.classList.add('on');
+  if(!nm||!ph||!slot){o.innerHTML=`<b>${lang=='si'?'නම, දුරකථන අංකය සහ වෙලාවක් දාන්න.':'Please add your name, phone and a time.'}</b>`;return}
+  const day=new Date(dt.value+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),nt=$('#nt').value.trim();
+  o.innerHTML=demoMsg(`Hi Salon Bhagya, I'd like to book ${bsv} on ${day} at ${slot}.\nName: ${nm}\nPhone: ${ph}${nt?`\nNote: ${nt}`:''}`)};
+
+$('#steps').innerHTML=[["Message us","Send the look you want on WhatsApp."],["Get a price","A clear price, no surprises."],["Pick a time","Book a day that suits you."],["Leave glowing","Relax, enjoy, and love the result."]].map(([h,p])=>`<div class="st rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const lk=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'numeric',hour12:false}).format(new Date())*1;
+$('#now').innerHTML=lk>=9&&lk<19?'<span class="open">● Open now</span>':'<span class="closed">● Closed now</span>';
+
+
+const cv=$('#sparks'),cx=cv.getContext('2d');let P=[];
+function sz(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio;P=Array.from({length:60},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.6+.4)*devicePixelRatio,s:Math.random()*.3+.05,a:Math.random()}))}
+const ro=new ResizeObserver(sz);ro.observe(cv);
+function draw(){cx.clearRect(0,0,cv.width,cv.height);for(const p of P){p.y-=p.s;p.a+=.02;if(p.y<0)p.y=cv.height;cx.globalAlpha=.25+Math.abs(Math.sin(p.a))*.55;cx.fillStyle=p.r>1.6*devicePixelRatio?'#ffb37a':'#ff9fbc';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!calm)requestAnimationFrame(draw)}
+draw();
+
+const iris=$('#iris');
+if(window.gsap&&window.ScrollTrigger&&!calm){
+  gsap.registerPlugin(ScrollTrigger);
+  const nm=iris.querySelector('.nm');
+  gsap.timeline({onComplete:()=>iris.remove()})
+    .from(nm,{opacity:0,y:14,duration:.6,ease:'power2.out'})
+    .to(nm,{opacity:0,scale:.92,duration:.4,delay:.35})
+    .to(iris,{'--r':'150vmax',duration:1.5,ease:'expo.inOut'},'-=.15');
+  let back;ScrollTrigger.create({onUpdate:x=>{const v=gsap.utils.clamp(-10,10,x.getVelocity()/-260);gsap.to('#mqs',{skewX:v,duration:.35,overwrite:true});clearTimeout(back);back=setTimeout(()=>gsap.to('#mqs',{skewX:0,duration:.9,ease:'power3.out'}),120)}});
+  const D=1.6;
+  gsap.from('.hero h1 .ln>span',{yPercent:115,duration:1.1,stagger:.14,ease:'power4.out',delay:D+.1});
+  gsap.from('.pill,.lead,.cta,.soc,.nums',{y:22,opacity:0,duration:.8,stagger:.1,delay:D+.45,ease:'power3.out'});
+  gsap.from('.p1',{y:80,rotate:14,opacity:0,duration:1.3,ease:'power3.out',delay:D+.2});
+  gsap.from('.p2',{y:100,rotate:-16,opacity:0,duration:1.3,ease:'power3.out',delay:D+.35});
+  gsap.from('.chip',{scale:.5,opacity:0,duration:.8,stagger:.15,delay:D+.9,ease:'back.out(1.8)'});
+  gsap.to('.c1',{y:-12,duration:2.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8});
+  gsap.to('.c2',{y:12,duration:2.8,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.8});
+  gsap.to('.p1',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.p2',{yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#bimg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.bridal',start:'top bottom',end:'bottom top',scrub:true}});
+  ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.08,ease:'power3.out',overwrite:true})});
+  const o={v:0};ScrollTrigger.create({trigger:'#bigN',start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:4.9,duration:1.5,ease:'power2.out',onUpdate:()=>{$('#bigN').textContent=o.v.toFixed(1)}})});
+}else{iris.remove();document.querySelectorAll('.rv').forEach(x=>{x.style.opacity=1;x.style.transform='none'})}
+}
+</script>
+<div class="vm" id="vm"><button class="cl" id="vmc" aria-label="Close">×</button><div class="box"><div id="vf"></div><p id="vmsg">Loading the video…</p><a class="btn" id="vopen" href="https://www.tiktok.com/@salonbhagyaunisex" target="_blank" rel="noopener">Watch on TikTok</a></div></div>
+<div class="abar">Owner mode · demo <button type="button" id="aReset">Reset demo</button><button type="button" id="aOut">Exit</button></div>
+</body>
+</html>

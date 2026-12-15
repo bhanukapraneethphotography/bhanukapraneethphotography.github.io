@@ -23,8 +23,8 @@ h1,h2,h3{margin:0;font-weight:800;line-height:1.04;letter-spacing:-.02em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--a1);outline-offset:3px}
-.ribbon{display:flex;justify-content:center;align-items:center;background:#000;color:#fff;font-size:13px;padding:8px 44px;position:relative;text-align:center;white-space:nowrap}
-.ribbon>span{overflow:hidden;text-overflow:ellipsis}
+.ribbon{display:flex;justify-content:center;align-items:center;background:#000;color:#fff;font-size:13px;line-height:1.5;min-height:38px;padding:9px 44px;position:relative;text-align:center;white-space:nowrap}
+.ribbon>span{overflow:hidden;text-overflow:ellipsis;padding:1px 0}
 .ribbon .sm{display:none}
 @media(max-width:600px){.ribbon .lg{display:none}.ribbon .sm{display:inline}}
 .ribbon b{color:var(--a1)}
@@ -99,7 +99,8 @@ section{padding:clamp(70px,9vw,120px) 0}
 .sv:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 50%,transparent)}
 .sv.img{color:#fff}
 .sv.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sv.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,8,.9),rgba(10,4,8,.1) 70%)}
+.sv.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,8,.95) 0%,rgba(10,4,8,.78) 32%,rgba(10,4,8,.25) 68%,rgba(10,4,8,.1))}
+.sv.img h3,.sv.img p{text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .sv>*{position:relative;z-index:1}
 .sv .n{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;color:var(--a1);z-index:1}
 .sv h3{font-size:21px;margin-bottom:6px}
@@ -262,6 +263,47 @@ body.admin .ap{display:block}
 .gmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gmap .mbtn{z-index:3;text-decoration:none}
 .gmap::after{display:none}
+
+/* big screens */
+@media(min-width:1600px){
+.wrap{max-width:1500px}
+body{font-size:17.5px}
+.ribbon{font-size:14px}
+nav .bar{padding:10px 10px 10px 26px}
+.btn{min-height:52px;font-size:16px;padding:0 28px}
+.hero h1{font-size:124px}
+.stack{max-width:660px}
+.sh h2{font-size:66px}
+.sv{min-height:250px;padding:26px}
+.sv h3{font-size:24px}.sv p{font-size:15.5px}
+.tk{flex-basis:280px}
+.map{min-height:420px}
+}
+@media(min-width:2000px){
+.wrap{max-width:1840px}
+body{font-size:19.5px}
+.ribbon{font-size:15.5px;min-height:44px}
+.btn{min-height:58px;font-size:17.5px;padding:0 32px}
+.hero h1{font-size:150px}
+.stack{max-width:800px}
+.sh h2{font-size:80px}
+.sv{min-height:320px;padding:30px;border-radius:26px}
+.sv h3{font-size:28px}.sv p{font-size:17px}.sv .n{font-size:15px;top:22px;left:30px}
+.grid,.gal,.steps{gap:20px}
+.tk{flex-basis:340px}
+.map{min-height:520px}
+.bridal{min-height:clamp(640px,82vh,1000px)}
+}
+@media(min-width:2400px){
+.wrap{max-width:2160px}
+body{font-size:21px}
+.hero h1{font-size:172px}
+.stack{max-width:920px}
+.sh h2{font-size:92px}
+.sv{min-height:380px}
+.sv h3{font-size:32px}.sv p{font-size:18.5px}
+.tk{flex-basis:390px}
+}
 </style>
 </head>
 <body>
@@ -430,7 +472,7 @@ $('#mq1').innerHTML=half+half;
 const T2=["Salon Bhagya · Pelawatta","Open every day","4.9★ on Google","Bridal trials","Next to KFC"].map(t=>`<span>${t}</span>`).join('');
 $('#mq2').innerHTML=T2+T2;
 
-const SV=[["Hair colour","Global colour, highlights and balayage","img/blowdry.jpg","wide"],["Ladies' cuts","Shaped to your face and hair"],["Keratin & smoothing","Soft, frizz-free hair for weeks"],["Bridal dressing","Hair, makeup and saree or gown","img/bridal.jpg","wide"],["Facials","Cleansing and glow facials","img/facial.jpg"],["Body polishing","A full-body scrub for smooth skin"],["Hands & feet","Pedicure, manicure and gel nails","img/nails.jpg","wide"],["Party makeup","For evenings and events"]];
+const SV=[["Hair colour","Global colour, highlights and balayage","img/blowdry.jpg","wide"],["Ladies' cuts","Shaped to your face and hair","img/interior.jpg"],["Keratin & smoothing","Soft, frizz-free hair for weeks","img/blowdry.jpg"],["Bridal dressing","Hair, makeup and saree or gown","img/bridal.jpg","wide"],["Facials","Cleansing and glow facials","img/facial.jpg"],["Body polishing","A full-body scrub for smooth skin","img/facial.jpg"],["Hands & feet","Pedicure, manicure and gel nails","img/nails.jpg","wide"],["Party makeup","For evenings and events","img/makeup.jpg"]];
 $('#svs').innerHTML=SV.map(([h,p,im,w],i)=>`<div class="sv rv ${im?'img':''} ${w||''}">${im?`<img src="${im}" alt="" loading="lazy">`:''}<span class="n">${String(i+1).padStart(2,'0')}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const G=[["Colour & blow-dry","Hair","img/blowdry.jpg"],["Bridal updo","Bridal","img/bridal.jpg"],["Glow facial","Beauty","img/facial.jpg"],["Gel manicure","Nails","img/nails.jpg"],["Makeup for events","Beauty","img/makeup.jpg"],["Our salon","Hair","img/interior.jpg"]];

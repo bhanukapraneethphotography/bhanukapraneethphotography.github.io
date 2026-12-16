@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Anytime Cakes by Chithrani · demo website</title>
+<meta name="description" content="A demo website by Bhanuka Praneeth for Anytime Cakes by Chithrani. Not the official site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#fff4f0;--bg2:#fffaf7;--card:#fffdfb;--ink:#3a2220;--mut:#86625c;--line:rgba(120,60,50,.14);--a1:#e0567a;--on:#fffaf7;--glow:rgba(224,86,122,.3);--fh:'Fraunces',serif;--fi:'Fraunces',serif;--fb:'Nunito',sans-serif;--hw:700;--iw:500;--hls:-.02em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--fb),system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-family:var(--fh);font-weight:var(--hw);line-height:1.04;letter-spacing:var(--hls)}
+.it{font-family:var(--fi);font-style:italic;font-weight:var(--iw);color:var(--a1);letter-spacing:0;padding-right:.06em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.ribbon{display:flex;justify-content:center;align-items:center;background:#000;color:#fff;font:500 13px/1.5 var(--fb);min-height:38px;padding:9px 44px;position:relative;text-align:center;white-space:nowrap}
+.ribbon>span{overflow:hidden;text-overflow:ellipsis;padding:1px 0}
+.ribbon b{color:var(--a1)}
+.ribbon .sm{display:none}
+.ribbon button{position:absolute;right:8px;background:none;border:0;color:#fff;font-size:18px;width:32px;height:32px}
+@media(max-width:600px){.ribbon .lg{display:none}.ribbon .sm{display:inline}}
+/* word marquee */
+.mq{position:relative;overflow:hidden;padding:16px 0 14px;background:var(--bg2);border-bottom:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .row{display:flex;width:max-content;align-items:center;gap:26px;animation:mq 38s linear infinite;animation-delay:-6s;will-change:transform}
+.mq .row.r2{animation-direction:reverse;animation-duration:46s;margin-top:8px}
+.mq .w{font:var(--hw) clamp(26px,3.4vw,46px)/1 var(--fh);white-space:nowrap;letter-spacing:var(--hls)}
+.mq .w.i{font-family:var(--fi);font-style:italic;font-weight:var(--iw);color:var(--a1)}
+.mq .pill{width:clamp(54px,6vw,82px);height:clamp(34px,3.6vw,48px);border-radius:99px;overflow:hidden;flex:none}
+.mq .pill img{width:100%;height:100%;object-fit:cover}
+.mq .sp{color:var(--a1);font-size:20px;display:inline-block;animation:spin 6s linear infinite}
+.mq .s{font:600 12px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.mq .d{width:6px;height:6px;border-radius:50%;background:var(--a1);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+nav{position:sticky;top:10px;z-index:30;margin-top:14px}
+nav .bar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 22px;border-radius:99px;background:color-mix(in srgb,var(--bg2) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.logo{text-decoration:none;line-height:1;margin-right:auto;display:flex;flex-direction:column}
+.logo b{font:var(--iw) 24px/1 var(--fi);font-style:italic}
+.logo small{font:600 10px/1.4 var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+nav .links{display:flex;gap:2px}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14.5px;color:var(--mut);transition:color .2s,background .2s}
+nav .links a:hover{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--a1);color:var(--on);font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 30px var(--glow);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center}
+.pillr{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:14px;color:var(--mut)}
+.pillr b{background:var(--a1);color:var(--on);padding:4px 10px;border-radius:99px;font-size:13px}
+.hero h1{font-size:clamp(50px,7.6vw,104px);margin:24px 0 0}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:inline-block}
+.hero p.lead{font-size:clamp(16.5px,1.4vw,19px);color:var(--mut);max-width:31em;margin:22px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts div{padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut);line-height:1.35}
+.facts b{display:block;font:var(--hw) 20px/1.2 var(--fh);color:var(--ink)}
+.art{position:relative;justify-self:end;width:100%;max-width:560px}
+.art.arch .ph{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 90px rgba(0,0,0,.28)}
+.art.arch .ph img{width:100%;height:100%;object-fit:cover}
+.art.arch .ph2{position:absolute;left:-14%;bottom:-6%;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--bg);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.art.arch .ph2 img{width:100%;height:100%;object-fit:cover}
+.art.stack{aspect-ratio:1/1.05}
+.art.stack .ph{position:absolute;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.art.stack .ph img{width:100%;height:100%;object-fit:cover}
+.art.stack .p1{right:0;top:0;width:68%;height:74%;transform:rotate(4deg)}
+.art.stack .p2{left:0;bottom:0;width:58%;height:58%;transform:rotate(-6deg);border:7px solid var(--bg)}
+.tag{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-weight:700;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.2);z-index:3}
+.tag i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--a1);color:var(--on);font-size:13px}
+.t1{left:-6%;top:12%}.t2{right:-4%;bottom:14%}
+/* full-bleed hero */
+.hero.full{min-height:min(88vh,860px);display:flex;align-items:end;padding:0;color:#fff;margin-top:-72px}
+.hero.full .bg{position:absolute;inset:0}
+.hero.full .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.hero.full .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.35))}
+.hero.full .wrap{position:relative;display:block;padding-top:150px;padding-bottom:clamp(50px,7vw,90px);width:100%}
+.hero.full p.lead{color:rgba(255,255,255,.86)}
+.hero.full .pillr{background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.hero.full .facts div{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8);backdrop-filter:blur(8px)}
+.hero.full .facts b{color:#fff}
+.hero.full .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero.full h1{max-width:12em}
+/* sections */
+section.s{padding:clamp(70px,9vw,120px) 0}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(28px,4vw,46px)}
+.ey{font:700 12.5px/1 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--a1);margin-bottom:14px}
+.sh h2{font-size:clamp(34px,4.6vw,58px);max-width:14em}
+.sh p{color:var(--mut);max-width:28em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cd{position:relative;padding:22px;border-radius:24px;min-height:240px;display:flex;flex-direction:column;justify-content:end;overflow:hidden;color:#fff;background:#222;transition:transform .35s}
+.cd:hover{transform:translateY(-5px)}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s}
+.cd:hover img{transform:scale(1.06)}
+.cd::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(to top,rgba(8,6,6,.94),rgba(8,6,6,.72) 32%,rgba(8,6,6,.2) 68%,rgba(8,6,6,.05))}
+.cd>:not(img){position:relative;z-index:2}
+.cd .n{position:absolute;top:18px;left:22px;font-size:13px;font-weight:700;color:var(--a1)}
+.cd h3{font-size:22px;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cd p{margin:0;font-size:14.5px;color:#eee;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.cd .pr{margin-top:10px;font-size:13px;font-weight:700;color:var(--a1)}
+.cd.wide{grid-column:span 2}
+.note{margin-top:16px;font-size:13px;color:var(--mut)}
+/* band */
+.band{position:relative;min-height:clamp(500px,80vh,760px);display:flex;align-items:end;overflow:hidden;color:#fff}
+.band>img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;top:-10%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.25) 60%,rgba(0,0,0,.1))}
+.band .wrap{position:relative;z-index:1;padding-bottom:clamp(50px,7vw,90px);width:100%}
+.band h2{font-size:clamp(40px,6vw,84px);max-width:11em}
+.band p{max-width:32em;color:rgba(255,255,255,.85);font-size:18px;margin:18px 0 26px}
+/* builder */
+.bld{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.panel{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.panel h4{font:700 15px/1 var(--fb);margin:0 0 14px;color:var(--ink)}
+.panel h4:not(:first-child){margin-top:26px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-weight:600;font-size:14.5px;transition:all .2s}
+.opt.on{background:var(--a1);border-color:var(--a1);color:var(--on)}
+.sum ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.sum li{padding:10px 14px;border-radius:14px;background:var(--bg);font-size:14.5px}
+.sum .hint{color:var(--mut);font-size:14px;margin:0 0 16px}
+.sum .btn{width:100%}
+/* good to know + reviews strip */
+.gk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+.rate{padding:clamp(26px,3vw,38px);border-radius:28px;background:var(--a1);color:var(--on)}
+.rate .big{font:var(--hw) clamp(70px,9vw,120px)/1 var(--fh)}
+.rate .st{font-size:22px;letter-spacing:3px;margin:8px 0}
+.rate p{margin:0 0 20px;opacity:.85}
+.rate .btn{background:var(--on);color:var(--a1);box-shadow:none}
+.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.know div{padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.know b{display:block;font:var(--hw) 19px/1.2 var(--fh);margin-bottom:4px}
+.know span{font-size:14.5px;color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps div{padding:24px;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+.steps div::before{counter-increment:s;content:"0" counter(s);display:block;font:var(--hw) 34px/1 var(--fh);color:var(--a1);margin-bottom:18px}
+.steps h3{font-size:21px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mut);font-size:14.5px}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cards{display:grid;gap:12px;align-content:start}
+.vc{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.vc i{font-style:normal;width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--a1);color:var(--on);font-size:18px}
+.vc b{display:block;font-size:16px}
+.vc span{color:var(--mut);font-size:14.5px}
+.open{font-weight:700}.open.y{color:#2fb36b}.open.n{color:#e5484d}
+.map{position:relative;border-radius:26px;overflow:hidden;min-height:380px;border:1px solid var(--line);background:var(--card)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .mbtn{position:absolute;left:14px;bottom:14px;z-index:2}
+footer{padding:40px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+footer strong{color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40}
+/* modal */
+.mdl{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.6);padding:18px}
+.mdl.on{display:grid}
+.mdl .box{width:min(460px,100%);padding:26px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);color:var(--ink)}
+.mdl pre{white-space:pre-wrap;font:14.5px/1.55 var(--fb);background:var(--bg);padding:16px;border-radius:14px;margin:14px 0}
+.mdl p{color:var(--mut);font-size:14px;margin:0 0 16px}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg2);clip-path:circle(150% at 50% 50%)}
+#intro b{font:var(--iw) clamp(44px,8vw,96px)/1 var(--fi);font-style:italic;color:var(--a1)}
+.rv{opacity:0;transform:translateY(30px)}
+.nojs .rv{opacity:1;transform:none}
+@media(max-width:980px){nav .links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.bld,.gk,.visit{grid-template-columns:minmax(0,1fr)}.art{justify-self:center;max-width:440px}.hero.full{margin-top:-64px}}
+@media(max-width:560px){.grid,.steps,.know{grid-template-columns:minmax(0,1fr)}.cd.wide{grid-column:auto}.logo small{display:none}nav .bar{padding-left:16px}.t1{left:0}.t2{right:0}.art.arch .ph2{left:-4%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#intro{display:none}}
+/* big screens */
+@media(min-width:1600px){.wrap{max-width:1500px}body{font-size:17.5px}.ribbon{font-size:14px}.btn{min-height:52px;font-size:16px;padding:0 28px}.hero h1{font-size:118px}.art{max-width:640px}.sh h2{font-size:66px}.cd{min-height:290px;padding:26px}.cd h3{font-size:25px}.cd p{font-size:15.5px}.map{min-height:440px}}
+@media(min-width:2000px){.wrap{max-width:1840px}body{font-size:19.5px}.ribbon{font-size:15.5px;min-height:44px}.btn{min-height:58px;font-size:17.5px;padding:0 32px}.hero h1{font-size:146px}.art{max-width:780px}.sh h2{font-size:80px}.cd{min-height:350px;padding:30px}.cd h3{font-size:29px}.cd p{font-size:17px}.grid,.steps{gap:20px}.map{min-height:540px}.band h2{font-size:104px}.mq .w{font-size:58px}}
+@media(min-width:2400px){.wrap{max-width:2160px}body{font-size:21px}.hero h1{font-size:168px}.art{max-width:900px}.sh h2{font-size:92px}.cd{min-height:410px}.cd h3{font-size:33px}.cd p{font-size:18.5px}}
+</style></head><body>
+<div id="intro" aria-hidden="true"><b>Anytime Cakes</b></div>
+<div class="ribbon"><span class="lg"><b>DEMO</b> · Website designed by Bhanuka Praneeth for Anytime Cakes by Chithrani · not the official site</span><span class="sm"><b>DEMO</b> · by Bhanuka Praneeth · not official</span><button id="rx" aria-label="Close">×</button></div>
+<div class="mq" aria-hidden="true"><div class="row"><span class="w">Birthday</span><span class="pill"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Wedding</span><span class="sp">✦</span><span class="w">Cupcakes</span><span class="pill"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Custom</span><span class="sp">✦</span><span class="w">Chocolate</span><span class="pill"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Sprinkles</span><span class="sp">✦</span><span class="w">Birthday</span><span class="pill"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Wedding</span><span class="sp">✦</span><span class="w">Cupcakes</span><span class="pill"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Custom</span><span class="sp">✦</span><span class="w">Chocolate</span><span class="pill"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=72" alt=""></span><span class="w i">Sprinkles</span><span class="sp">✦</span></div><div class="row r2"><span class="s">Kadawatha</span><span class="d"></span><span class="s">5.0 on Google</span><span class="d"></span><span class="s">Quick orders</span><span class="d"></span><span class="s">Delivery</span><span class="d"></span><span class="s">Women-owned</span><span class="d"></span><span class="s">Kadawatha</span><span class="d"></span><span class="s">5.0 on Google</span><span class="d"></span><span class="s">Quick orders</span><span class="d"></span><span class="s">Delivery</span><span class="d"></span><span class="s">Women-owned</span><span class="d"></span><span class="s">Kadawatha</span><span class="d"></span><span class="s">5.0 on Google</span><span class="d"></span><span class="s">Quick orders</span><span class="d"></span><span class="s">Delivery</span><span class="d"></span><span class="s">Women-owned</span><span class="d"></span><span class="s">Kadawatha</span><span class="d"></span><span class="s">5.0 on Google</span><span class="d"></span><span class="s">Quick orders</span><span class="d"></span><span class="s">Delivery</span><span class="d"></span><span class="s">Women-owned</span><span class="d"></span></div></div>
+<nav><div class="wrap"><div class="bar"><a class="logo" href="#top"><b>Anytime Cakes</b><small>by Chithrani · Kadawatha</small></a><div class="links"><a href="#cakes">Cakes</a><a href="#wedding">Wedding</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></div><a class="btn sm" href="#order">Order a cake</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap"><div><a class="pillr" href="#reviews"><b>5.0★</b>100 Google reviews</a><h1><span class="ln"><span>Cakes for</span></span><span class="ln"><span class=it>any day,</span></span><span class="ln"><span>any time.</span></span></h1><p class="lead">Custom birthday cakes, cupcakes and wedding cakes from Chithrani&#x27;s kitchen in Kadawatha. Quick orders, delivery, and a perfect 5.0 on Google.</p>
+<div class="ctas"><a class="btn" href="#order">Order a cake</a><a class="btn ghost" href="tel:+94777635733">077 763 5733</a></div>
+<div class="facts"><div><b>5.0★</b>100 Google reviews</div><div><b>Custom</b>any theme</div><div><b>LKR 3,000–8,000</b>per cake</div></div></div><div class="art stack"><div class="ph p1"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=72" alt="Chocolate cake"></div><div class="ph p2"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=72" alt="Cupcakes"></div><div class="tag t1"><i>★</i>5.0 · 100 reviews</div><div class="tag t2"><i>⚡</i>Quick orders</div></div></div></header><section class="s" id="cakes"><div class="wrap"><div class="sh rv"><div><div class="ey">Cakes</div><h2>Made to order, made with love.</h2></div><p>What Chithrani bakes. Send a picture of your idea on WhatsApp for a price.</p></div>
+<div class="grid"><article class="cd rv wide"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1100&q=72" alt="" loading="lazy"><span class="n">01</span><h3>Birthday cakes</h3><p>Any theme, any name, any age.</p></article><article class="cd rv"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy"><span class="n">02</span><h3>Cupcakes</h3><p>Boxes for parties and offices.</p></article><article class="cd rv"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy"><span class="n">03</span><h3>Chocolate cakes</h3><p>Rich, soft and tall.</p></article><article class="cd rv"><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy"><span class="n">04</span><h3>Wedding cakes</h3><p>Tiers for the big day.</p></article><article class="cd rv"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=700&q=72" alt="" loading="lazy"><span class="n">05</span><h3>Kids&#x27; cakes</h3><p>Colourful and fun.</p></article><article class="cd rv wide"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1100&q=72" alt="" loading="lazy"><span class="n">06</span><h3>Dessert cups</h3><p>Small treats for any table.</p></article></div><p class="note">Cake types from the shop&#x27;s Google Maps page. Photos are stock, not the shop&#x27;s cakes.</p></div></section><section class="band" id="wedding"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=2000&q=72" alt="Wedding cake with berries" loading="lazy"><div class="wrap rv"><div class="ey">Wedding</div><h2>The cake in every photo.</h2><p>Tiered wedding and engagement cakes, designed with you. Order a few weeks ahead.</p><a class="btn" href="#order">Ask about wedding cakes</a></div></section><section class="s" id="order"><div class="wrap"><div class="sh rv"><div><div class="ey">Order</div><h2>Design your cake.</h2></div><p>Pick the basics and we&#x27;ll turn it into a WhatsApp message for Chithrani.</p></div>
+<div class="bld rv"><div class="panel"><h4>Cake</h4><div class="opts" data-g="0" data-m="0"><button class="opt" type="button">Birthday cake</button><button class="opt" type="button">Cupcakes</button><button class="opt" type="button">Wedding cake</button><button class="opt" type="button">Kids&#x27; theme cake</button></div><h4>Flavour</h4><div class="opts" data-g="1" data-m="0"><button class="opt" type="button">Chocolate</button><button class="opt" type="button">Vanilla</button><button class="opt" type="button">Ribbon</button><button class="opt" type="button">Red velvet</button></div><h4>Size</h4><div class="opts" data-g="2" data-m="0"><button class="opt" type="button">1 kg</button><button class="opt" type="button">2 kg</button><button class="opt" type="button">3 kg+</button><button class="opt" type="button">12 cupcakes</button></div><h4>Get it by</h4><div class="opts" data-g="3" data-m="0"><button class="opt" type="button">Pick up</button><button class="opt" type="button">Delivery</button></div></div><div class="panel sum"><h4>Your message</h4><ul id="sumL"></ul><p class="hint" id="sumH">Pick at least one option.</p><button class="btn" id="sendB" type="button">Send on WhatsApp</button></div></div></div></section><section class="s" id="reviews"><div class="wrap"><div class="sh rv"><div><div class="ey">Google Maps</div><h2>A perfect 5.0 from 100 customers.</h2></div><p>Rating and details from the Anytime Cakes by Chithrani Google Maps page, December 2026.</p></div>
+<div class="gk rv"><div class="rate"><div class="big">5.0</div><div class="st">★★★★★</div><p>Based on 100 Google reviews</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Anytime+Cakes+by+Chithrani+Kadawatha" target="_blank" rel="noopener">Read the reviews</a></div><div class="know"><div><b>Quick orders</b><span>fast turnaround</span></div><div><b>Delivery</b><span>and pick-up</span></div><div><b>Payments</b><span>cash only</span></div><div><b>Women-owned</b><span>a home bakery</span></div></div></div></div></section><section class="s" style="padding-top:0"><div class="wrap"><div class="sh rv"><div><div class="ey">How it works</div><h2>Four easy steps.</h2></div></div><div class="steps"><div class="rv"><h3>Pick</h3><p>Choose cake, flavour and size.</p></div><div class="rv"><h3>Message</h3><p>Send it on WhatsApp.</p></div><div class="rv"><h3>Confirm</h3><p>Chithrani confirms the price.</p></div><div class="rv"><h3>Celebrate</h3><p>Pick up or get it delivered.</p></div></div></div></section><section class="s" id="visit"><div class="wrap"><div class="sh rv"><div><div class="ey">Visit</div><h2>In Kadawatha.</h2></div></div>
+<div class="visit rv"><div class="cards">
+<a class="vc" href="tel:+94777635733"><i>☏</i><div><b>Call or WhatsApp</b><span>077 763 5733</span></div></a>
+<a class="vc" href="https://www.google.com/maps/search/?api=1&amp;query=Anytime+Cakes+by+Chithrani+Kadawatha" target="_blank" rel="noopener"><i>⌖</i><div><b>Get directions</b><span>Classic View Terrace Road, Kadawatha</span></div></a>
+<div class="vc"><i>◷</i><div><b>Mon–Sat 8 AM – 8 PM</b><span>Sun 9 AM – 5 PM · <span class="open" id="openN"></span></span></div></div>
+</div><div class="map"><iframe title="Map of Anytime Cakes by Chithrani" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Anytime Cakes by Chithrani, Kadawatha&z=16&output=embed"></iframe><a class="btn sm mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Anytime+Cakes+by+Chithrani+Kadawatha" target="_blank" rel="noopener">Open in Google Maps →</a></div></div></div></section>
+<footer><div class="wrap"><div><strong>Demo website by Bhanuka Praneeth.</strong> A sample to show Anytime Cakes by Chithrani, not its official site.</div><div>Photos: Unsplash free stock. Rating, hours and address: Google Maps, Dec 2026.</div></div></footer>
+<a class="btn fab" href="#order">Order on WhatsApp</a>
+<div class="mdl" id="mdl" role="dialog" aria-modal="true"><div class="box"><h3>Your WhatsApp message</h3><pre id="mTxt"></pre><p>This is a demo. On the real website this button opens WhatsApp to Anytime Cakes by Chithrani with this message ready. Nothing was sent.</p><button class="btn" id="mX" type="button">Close</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const C={"hours": [[540, 1020], [480, 1200], [480, 1200], [480, 1200], [480, 1200], [480, 1200], [480, 1200]], "groups": ["Cake", "Flavour", "Size", "Get it by"], "greet": "Hi Chithrani, I'd like to order:"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#rx').onclick=()=>$('.ribbon').remove();
+// open now (Sri Lanka time)
+(function(){const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);const h=C.hours[d.getDay()];const m=d.getHours()*60+d.getMinutes();const o=h&&m>=h[0]&&m<h[1];const e=$('#openN');e.textContent=o?'● Open now':'● Closed now';e.className='open '+(o?'y':'n')})();
+// builder
+const sel={};
+$$('.opts').forEach(g=>{const gi=g.dataset.g,multi=g.dataset.m==='1';sel[gi]=[];g.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(multi){b.classList.toggle('on')}else{g.querySelectorAll('.opt').forEach(x=>x!==b&&x.classList.remove('on'));b.classList.toggle('on')}sel[gi]=[...g.querySelectorAll('.opt.on')].map(x=>x.textContent);draw()})});
+function lines(){return C.groups.map((l,i)=>sel[i]&&sel[i].length?l+': '+sel[i].join(', '):'').filter(Boolean)}
+function draw(){const L=lines();$('#sumL').innerHTML=L.map(x=>'<li>✓ '+x.replace(/</g,'&lt;')+'</li>').join('');$('#sumH').style.display=L.length?'none':'block'}
+$('#sendB').onclick=()=>{const L=lines();if(!L.length){$('#sumH').textContent='Pick at least one option first.';return}
+$('#mTxt').textContent=C.greet+'\n'+L.join('\n');$('#mdl').classList.add('on')};
+$('#mX').onclick=()=>$('#mdl').classList.remove('on');$('#mdl').onclick=e=>{if(e.target.id==='mdl')$('#mdl').classList.remove('on')};
+// motion
+function go(){const g=window.gsap;if(!g){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$('#intro')&&$('#intro').remove();return}
+if(window.ScrollTrigger)g.registerPlugin(ScrollTrigger);
+const tl=g.timeline();
+tl.to('#intro b',{opacity:0,y:-20,duration:.5,delay:.55}).to('#intro',{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},'-=.15').add(()=>$('#intro').remove());
+tl.from('.hero h1 .ln>span',{yPercent:115,duration:1.1,stagger:.14,ease:'power4.out'},'-=.45').from('.hero .lead,.hero .ctas,.hero .facts,.pillr',{y:24,opacity:0,stagger:.08,duration:.8},'-=.8').from('.art .ph,.hero.full .bg img',{scale:1.15,opacity:0,duration:1.4,ease:'power3.out',stagger:.15},'-=1.2').from('.tag',{y:20,opacity:0,stagger:.12},'-=.6');
+$$('.rv').forEach(e=>g.to(e,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+if(window.ScrollTrigger){$$('.band>img').forEach(i=>g.to(i,{yPercent:12,ease:'none',scrollTrigger:{trigger:i.parentNode,scrub:true}}));
+let sk=0;ScrollTrigger.create({onUpdate:s=>{const v=g.utils.clamp(-8,8,s.getVelocity()/-300);if(Math.abs(v)>Math.abs(sk)){sk=v;g.to('.mq .row',{skewX:v,duration:.3,overwrite:true,onComplete:()=>{sk=0;g.to('.mq .row',{skewX:0,duration:.6})}})}}})}}
+window.addEventListener('load',go);setTimeout(()=>{if($('#intro')&&!window.gsap)go()},3500);
+</script></body></html>

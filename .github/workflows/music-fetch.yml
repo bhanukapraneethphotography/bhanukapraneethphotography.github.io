@@ -1,0 +1,26 @@
+name: music-fetch
+on:
+  push:
+    branches: [music-fetch]
+    paths: [.github/workflows/music-fetch.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github }
+      - run: |
+          mkdir -p music-cc
+          cd music-cc
+          curl -sSLf -o sb-resolutions.mp3 "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/01/Resolutions.mp3"
+          curl -sSLf -o sb-wayfarer.mp3 "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/09/sb_wayfarer.mp3"
+          curl -sSLf -o sb-a-kind-of-hope.mp3 "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/10/AKindOfHope.mp3" || true
+          ls -la
+      - run: |
+          git config user.name "music-fetch"
+          git config user.email "music-fetch@users.noreply.github.com"
+          git add music-cc
+          git commit -m "Fetch CC BY 4.0 music (Scott Buckley)"
+          git push

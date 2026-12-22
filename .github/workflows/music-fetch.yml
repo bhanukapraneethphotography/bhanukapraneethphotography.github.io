@@ -21,6 +21,6 @@ jobs:
       - run: |
           git config user.name "music-fetch"
           git config user.email "music-fetch@users.noreply.github.com"
-          git add music-cc
+          git add --sparse music-cc
           git commit -m "Fetch CC BY 4.0 music (Scott Buckley)"
           git push

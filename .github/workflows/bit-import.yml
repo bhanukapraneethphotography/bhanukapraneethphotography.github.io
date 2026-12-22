@@ -1,0 +1,23 @@
+name: bit-import
+on:
+  push:
+    branches: [bit-import]
+    paths: [import-bit/list.json, import-bit/process.py, .github/workflows/bit-import.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow imagehash
+      - run: python import-bit/process.py
+      - run: |
+          git config user.name "photo-import"
+          git config user.email "photo-import@users.noreply.github.com"
+          git add -A photos/import/bit-grad photos/import-thumbs/bit-grad import-bit/manifest.json video-src
+          git commit -m "Import BIT graduation shoots (web sizes, video sources, music)"
+          git push

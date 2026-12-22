@@ -1,0 +1,23 @@
+name: bit2-import
+on:
+  push:
+    branches: [bit2-import]
+    paths: [import-bit2/list.json, import-bit2/process.py, .github/workflows/bit2-import.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow imagehash
+      - run: python import-bit2/process.py
+      - run: |
+          git config user.name "photo-import"
+          git config user.email "photo-import@users.noreply.github.com"
+          git add -A photos/import/bit-grad-2 photos/import-thumbs/bit-grad-2 import-bit2/manifest.json video-src-2
+          git commit -m "Import second BIT graduation shoot"
+          git push
